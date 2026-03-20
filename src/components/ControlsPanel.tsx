@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Settings, Maximize, Ruler, Grid3X3, AlignStartVertical, AlignCenterVertical, AlignHorizontalSpaceAround } from 'lucide-react';
+import { Settings, Ruler, Grid3X3, AlignStartVertical, AlignCenterVertical, AlignHorizontalSpaceAround } from 'lucide-react';
 import { LabelConfig, LayoutMode, AlignmentMode } from '@/types';
 
 interface ControlsPanelProps {
@@ -27,10 +27,6 @@ export default function ControlsPanel({
   isGenerating,
   hasImage,
 }: ControlsPanelProps) {
-  const handleModeChange = (mode: LayoutMode) => {
-    onConfigChange({ ...config, mode });
-  };
-
   return (
     <div className="bg-white rounded-xl p-6 space-y-6">
       <div className="flex items-center gap-2 pb-4 border-b">
@@ -41,13 +37,13 @@ export default function ControlsPanel({
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
-            Modo de Preenchimento
+            Modo
           </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2">
             <button
-              onClick={() => handleModeChange('auto')}
+              onClick={() => onConfigChange({ ...config, mode: 'manual' })}
               className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg border transition-all ${
-                config.mode === 'auto'
+                config.mode === 'manual'
                   ? 'border-blue-500 bg-blue-50 text-blue-700'
                   : 'border-gray-200 text-gray-600 hover:border-gray-300'
               }`}
@@ -56,7 +52,7 @@ export default function ControlsPanel({
               <span className="text-xs">Manual</span>
             </button>
             <button
-              onClick={() => handleModeChange('grid')}
+              onClick={() => onConfigChange({ ...config, mode: 'grid' })}
               className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg border transition-all ${
                 config.mode === 'grid'
                   ? 'border-blue-500 bg-blue-50 text-blue-700'
@@ -66,24 +62,13 @@ export default function ControlsPanel({
               <Grid3X3 className="w-4 h-4" />
               <span className="text-xs">Grid</span>
             </button>
-            <button
-              onClick={() => handleModeChange('autoFill')}
-              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg border transition-all ${
-                config.mode === 'autoFill'
-                  ? 'border-blue-500 bg-blue-50 text-blue-700'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-300'
-              }`}
-            >
-              <Maximize className="w-4 h-4" />
-              <span className="text-xs">Auto</span>
-            </button>
           </div>
         </div>
 
-        {config.mode === 'auto' && (
+        {config.mode === 'manual' && (
           <div className="space-y-3">
             <p className="text-xs text-gray-500">
-              Informe a largura OU altura. O outro dimensão será calculada mantendo a proporção.
+              Informe a largura OU altura. O sistema calcula o resto mantendo a proporção.
             </p>
             
             <div className="grid grid-cols-2 gap-3">
@@ -135,7 +120,7 @@ export default function ControlsPanel({
         {config.mode === 'grid' && (
           <div className="space-y-3">
             <p className="text-xs text-gray-500">
-              Defina o número de colunas e linhas. O tamanho será calculado automaticamente.
+              Defina o número de colunas e linhas.
             </p>
             
             <div className="grid grid-cols-2 gap-3">
@@ -172,21 +157,13 @@ export default function ControlsPanel({
                       rows: e.target.value ? parseInt(e.target.value) : null,
                     })
                   }
-                  placeholder="7"
+                  placeholder="8"
                   min="1"
                   max="20"
                   className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
             </div>
-          </div>
-        )}
-
-        {config.mode === 'autoFill' && (
-          <div className="bg-green-50 border border-green-200 rounded-lg p-3">
-            <p className="text-xs text-green-700">
-              O sistema calculará automaticamente o tamanho ideal para maximizar o número de etiquetas na página.
-            </p>
           </div>
         )}
 

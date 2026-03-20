@@ -6,7 +6,7 @@ export interface ImageData {
   aspectRatio: number;
 }
 
-export type LayoutMode = 'auto' | 'autoFill' | 'grid';
+export type LayoutMode = 'manual' | 'grid';
 export type AlignmentMode = 'start' | 'center' | 'between';
 
 export interface LabelConfig {

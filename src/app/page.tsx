@@ -10,13 +10,13 @@ import { generatePDF, downloadPDF } from '@/lib/pdfGenerator';
 import { Layers } from 'lucide-react';
 
 const defaultConfig: LabelConfig = {
-  mode: 'auto',
+  mode: 'grid',
   labelWidth: null,
   labelHeight: null,
   margin: 5,
   gap: 2,
-  columns: null,
-  rows: null,
+  columns: 5,
+  rows: 8,
   alignment: 'between',
 };
 

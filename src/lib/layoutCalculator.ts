@@ -87,9 +87,12 @@ export function calculateLayout(
   const usableHeight = A4.height - 2 * margin;
   const aspectRatio = image.aspectRatio;
   
-  if (mode === 'grid' && columns !== null && rows !== null) {
-    const availableWidth = (usableWidth - (columns - 1) * gap) / columns;
-    const availableHeight = (usableHeight - (rows - 1) * gap) / rows;
+  if (mode === 'grid') {
+    const defaultColumns = columns ?? 5;
+    const defaultRows = rows ?? 8;
+    
+    const availableWidth = (usableWidth - (defaultColumns - 1) * gap) / defaultColumns;
+    const availableHeight = (usableHeight - (defaultRows - 1) * gap) / defaultRows;
     
     const labelWidthBasedOnWidth = availableWidth;
     const labelHeightBasedOnWidth = labelWidthBasedOnWidth / aspectRatio;
@@ -114,17 +117,13 @@ export function calculateLayout(
     return buildLayoutResult(
       finalLabelWidth,
       finalLabelHeight,
-      columns,
-      rows,
+      defaultColumns,
+      defaultRows,
       usableWidth,
       usableHeight,
       alignment,
       gap
     );
-  }
-  
-  if (mode === 'autoFill') {
-    return calculateMaxLabelsLayout(image, margin, gap, alignment);
   }
   
   let finalLabelWidth: number;
@@ -140,7 +139,8 @@ export function calculateLayout(
     finalLabelHeight = labelHeight;
     finalLabelWidth = labelHeight * aspectRatio;
   } else {
-    return calculateMaxLabelsLayout(image, margin, gap, alignment);
+    finalLabelWidth = 20;
+    finalLabelHeight = 20 / aspectRatio;
   }
   
   let actualColumns: number;
@@ -183,86 +183,6 @@ export function calculateLayout(
     alignment,
     gap
   );
-}
-
-function calculateMaxLabelsLayout(
-  image: ImageData,
-  margin: number,
-  gap: number,
-  alignment: 'start' | 'center' | 'between'
-): LayoutResult {
-  const usableWidth = A4.width - 2 * margin;
-  const usableHeight = A4.height - 2 * margin;
-  const aspectRatio = image.aspectRatio;
-  
-  let bestLayout: LayoutResult | null = null;
-  let maxLabels = 0;
-  
-  for (let cols = 1; cols <= 20; cols++) {
-    for (let r = 1; r <= 20; r++) {
-      const availableWidthPerLabel = (usableWidth - (cols - 1) * gap) / cols;
-      const availableHeightPerLabel = (usableHeight - (r - 1) * gap) / r;
-      
-      if (availableWidthPerLabel <= 0 || availableHeightPerLabel <= 0) continue;
-      
-      const labelWidthBasedOnWidth = availableWidthPerLabel;
-      const labelHeightBasedOnWidth = labelWidthBasedOnWidth / aspectRatio;
-      
-      if (labelHeightBasedOnWidth <= availableHeightPerLabel) {
-        const totalLabels = cols * r;
-        if (totalLabels > maxLabels) {
-          maxLabels = totalLabels;
-          bestLayout = buildLayoutResult(
-            labelWidthBasedOnWidth,
-            labelHeightBasedOnWidth,
-            cols,
-            r,
-            usableWidth,
-            usableHeight,
-            alignment,
-            gap
-          );
-        }
-      }
-      
-      const labelHeightBasedOnHeight = availableHeightPerLabel;
-      const labelWidthBasedOnHeight = labelHeightBasedOnHeight * aspectRatio;
-      
-      if (labelWidthBasedOnHeight <= availableWidthPerLabel) {
-        const totalLabels = cols * r;
-        if (totalLabels > maxLabels) {
-          maxLabels = totalLabels;
-          bestLayout = buildLayoutResult(
-            labelWidthBasedOnHeight,
-            labelHeightBasedOnHeight,
-            cols,
-            r,
-            usableWidth,
-            usableHeight,
-            alignment,
-            gap
-          );
-        }
-      }
-    }
-  }
-  
-  if (!bestLayout) {
-    const labelW = 20;
-    const labelH = 20 / aspectRatio;
-    return buildLayoutResult(
-      labelW,
-      labelH,
-      Math.floor(usableWidth / labelW),
-      Math.floor(usableHeight / labelH),
-      usableWidth,
-      usableHeight,
-      alignment,
-      gap
-    );
-  }
-  
-  return bestLayout;
 }
 
 export function getImagePosition(

@@ -14,10 +14,9 @@ Então decidi fazer minha própria solução.
 ## Funcionalidades
 
 - Upload de imagem (PNG, JPG, WEBP)
-- 3 modos de preenchimento:
+- 2 modos de preenchimento:
   - **Manual**: Define largura OU altura, o sistema calcula o resto mantendo a proporção
   - **Grid**: Define número de colunas e linhas, o sistema calcula o tamanho máximo
-  - **Auto**: O sistema calcula automaticamente o melhor layout para máximo de etiquetas
 - 3 tipos de alinhamento:
   - **Início**: Alinha ao início das margens
   - **Centro**: Centraliza na página
