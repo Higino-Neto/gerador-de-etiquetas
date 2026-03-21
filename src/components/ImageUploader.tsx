@@ -74,7 +74,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`
-          group relative cursor-pointer rounded-lg border-2 border-dashed transition-all duration-200
+          group relative cursor-pointer rounded-sm border-2 border-dashed transition-all duration-200
           ${isDragging ? 'border-primary-500 bg-primary-50' : 'border-slate-200 hover:border-primary-400'}
           ${isLoading ? 'pointer-events-none opacity-50' : ''}
         `}
@@ -87,7 +87,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
           className="hidden"
         />
 
-        <div className="aspect-video bg-slate-50 rounded-lg overflow-hidden">
+        <div className="aspect-video bg-slate-50 rounded-sm overflow-hidden">
           <img
             src={currentImage.url}
             alt="Preview"
@@ -95,7 +95,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
           />
         </div>
 
-        <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-all duration-200 flex items-center justify-center rounded-lg">
+        <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/40 transition-all duration-200 flex items-center justify-center rounded-sm">
           <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-center">
             <Upload className="w-6 h-6 text-white mx-auto mb-1" />
             <span className="text-xs text-white font-medium">Trocar imagem</span>
@@ -103,7 +103,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
         </div>
 
         {isDragging && (
-          <div className="absolute inset-0 bg-primary-50/90 flex items-center justify-center rounded-lg">
+          <div className="absolute inset-0 bg-primary-50/90 flex items-center justify-center rounded-sm">
             <div className="text-center">
               <FileImage className="w-8 h-8 text-primary-500 mx-auto mb-1" />
               <span className="text-sm font-medium text-primary-700">Solte aqui</span>
@@ -121,7 +121,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={`
-        cursor-pointer rounded-lg border-2 border-dashed transition-all duration-200
+        cursor-pointer rounded-sm border-2 border-dashed transition-all duration-200
         ${isDragging ? 'border-primary-500 bg-primary-50' : 'border-slate-200 hover:border-primary-400 hover:bg-slate-50'}
         ${isLoading ? 'pointer-events-none opacity-50' : ''}
       `}
@@ -136,7 +136,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
 
       <div className="py-12 flex flex-col items-center justify-center text-center">
         <div className={`
-          w-12 h-12 rounded-xl flex items-center justify-center mb-3 transition-colors
+          w-12 h-12 rounded-sm flex items-center justify-center mb-3 transition-colors
           ${isDragging ? 'bg-primary-100' : 'bg-slate-100'}
         `}>
           {isDragging ? (
