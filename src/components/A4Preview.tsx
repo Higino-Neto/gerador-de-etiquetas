@@ -113,7 +113,7 @@ export default function A4Preview({ image, layout, config }: A4PreviewProps) {
                     top: config.margin * baseScale,
                     right: config.margin * baseScale,
                     bottom: config.margin * baseScale,
-                    border: '2px dashed #9ca3af',
+                    border: '2px #9ca3af',
                   }}
                 />
                 
