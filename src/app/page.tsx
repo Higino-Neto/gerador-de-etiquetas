@@ -60,7 +60,7 @@ export default function Home() {
       <header className="bg-white border-b sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-blue-600 rounded-sm flex items-center justify-center">
               <Layers className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -105,22 +105,22 @@ export default function Home() {
             />
 
             {layout && image && (
-              <div className="mt-6 bg-white rounded-xl p-6">
+              <div className="mt-6 bg-white rounded-sm p-6 border border-1">
                 <h3 className="font-semibold text-gray-800 mb-4">Informações do Layout</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="bg-gray-50 rounded-lg p-3">
+                  <div className="bg-gray-50 rounded-sm p-3">
                     <p className="text-xs text-gray-500 mb-1">Colunas</p>
                     <p className="text-lg font-bold text-gray-800">{layout.columns}</p>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-3">
+                  <div className="bg-gray-50 rounded-sm p-3">
                     <p className="text-xs text-gray-500 mb-1">Linhas</p>
                     <p className="text-lg font-bold text-gray-800">{layout.rows}</p>
                   </div>
-                  <div className="bg-blue-50 rounded-lg p-3">
+                  <div className="bg-blue-50 rounded-sm p-3">
                     <p className="text-xs text-blue-500 mb-1">Total</p>
                     <p className="text-lg font-bold text-blue-600">{layout.totalLabels}</p>
                   </div>
-                  <div className="bg-gray-50 rounded-lg p-3">
+                  <div className="bg-gray-50 rounded-sm p-3">
                     <p className="text-xs text-gray-500 mb-1">Proporção</p>
                     <p className="text-lg font-bold text-gray-800">
                       {(image.aspectRatio).toFixed(2)}

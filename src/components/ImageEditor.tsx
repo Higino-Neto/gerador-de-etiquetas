@@ -269,7 +269,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
   ];
 
   return (
-    <div className="bg-white rounded-xl border border-gray-200 p-4">
+    <div className="bg-white rounded-sm border border-gray-200 p-4">
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-semibold text-gray-800 flex items-center gap-2">
           <Crop className="w-4 h-4" />
@@ -287,7 +287,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
       <div className="flex gap-2 mb-4">
         <button
           onClick={() => setActiveTab('crop')}
-          className={`flex-1 py-2 px-3 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${
+          className={`flex-1 py-2 px-3 text-sm rounded-sm transition-colors flex items-center justify-center gap-2 ${
             activeTab === 'crop'
               ? 'bg-blue-100 text-blue-700'
               : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -298,7 +298,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
         </button>
         <button
           onClick={() => setActiveTab('stretch')}
-          className={`flex-1 py-2 px-3 text-sm rounded-lg transition-colors flex items-center justify-center gap-2 ${
+          className={`flex-1 py-2 px-3 text-sm rounded-sm transition-colors flex items-center justify-center gap-2 ${
             activeTab === 'stretch'
               ? 'bg-blue-100 text-blue-700'
               : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
@@ -328,7 +328,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
           </div>
 
           <div className="relative" ref={previewRef}>
-            <div className="relative overflow-hidden rounded-lg bg-gray-100" style={{
+            <div className="relative overflow-hidden rounded-sm bg-gray-100" style={{
               width: previewSize.width,
               height: previewSize.height,
               margin: '0 auto',
@@ -360,7 +360,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
           </div>
 
           {cropArea.enabled && cropArea.width > 0 && cropArea.height > 0 && (
-            <div className="bg-gray-50 rounded-lg p-3 text-sm">
+            <div className="bg-gray-50 rounded-sm p-3 text-sm">
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <span className="text-gray-500">X:</span> {Math.round(cropArea.x)}px
@@ -410,7 +410,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                     step="0.1"
                     value={stretchConfig.scaleX}
                     onChange={(e) => handleStretchChange('scaleX', parseFloat(e.target.value))}
-                    className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                    className="flex-1 h-2 bg-gray-200 rounded-sm appearance-none cursor-pointer"
                   />
                   <span className="text-sm font-medium w-12 text-right">{stretchConfig.scaleX.toFixed(1)}x</span>
                 </div>
@@ -423,7 +423,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                     step="0.1"
                     value={stretchConfig.scaleY}
                     onChange={(e) => handleStretchChange('scaleY', parseFloat(e.target.value))}
-                    className="flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
+                    className="flex-1 h-2 bg-gray-200 rounded-sm appearance-none cursor-pointer"
                   />
                   <span className="text-sm font-medium w-12 text-right">{stretchConfig.scaleY.toFixed(1)}x</span>
                 </div>
@@ -436,7 +436,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                     <button
                       key={preset.label}
                       onClick={() => handleStretchChange('scaleX', preset.scaleX)}
-                      className={`py-2 px-3 text-xs rounded-lg transition-colors ${
+                      className={`py-2 px-3 text-xs rounded-sm transition-colors ${
                         stretchConfig.scaleX === preset.scaleX && stretchConfig.scaleY === preset.scaleY
                           ? 'bg-blue-500 text-white'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -448,7 +448,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                 </div>
               </div>
 
-              <div className="bg-gray-50 rounded-lg p-3 text-sm">
+              <div className="bg-gray-50 rounded-sm p-3 text-sm">
                 <div className="flex items-center gap-2 mb-2">
                   <ZoomIn className="w-4 h-4 text-gray-500" />
                   <span className="text-gray-500">Preview em tempo real:</span>
@@ -456,7 +456,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                 <div className="flex justify-center">
                   <canvas
                     ref={stretchPreviewRef}
-                    className="border-2 border-dashed border-gray-300 rounded-lg"
+                    className="border-2 border-dashed border-gray-300 rounded-sm"
                     style={{
                       maxWidth: '100%',
                       maxHeight: '150px',

@@ -68,7 +68,7 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
 
   if (!image) {
     return (
-      <div className="bg-white rounded-xl p-8 flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-gray-200">
+      <div className="bg-white rounded-sm p-8 flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-gray-200">
         <div className="text-center text-gray-400">
           <svg className="w-16 h-16 mx-auto mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -80,7 +80,7 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
   }
 
   return (
-    <div className="bg-white rounded-xl p-4">
+    <div className="bg-white rounded-sm p-4 border border-1">
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-semibold text-gray-800">Preview A4</h2>
         {layout && (
@@ -92,7 +92,7 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
       
       <canvas ref={canvasRef} className="hidden" />
       
-      <div className="overflow-auto max-h-[600px] bg-gray-100 rounded-lg p-4">
+      <div className="overflow-auto max-h-[600px] bg-gray-100 rounded-sm p-4">
         <div className="flex justify-center">
           <div
             className="relative bg-white shadow-xl rounded"

@@ -35,7 +35,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
   }, [onImageSelect]);
 
   return (
-    <div className="bg-white rounded-xl border-2 border-dashed border-gray-200 p-6 transition-all hover:border-blue-400">
+    <div className="bg-white rounded-sm border border-1 p-6 transition-all hover:border-blue-400">
       <label className="flex flex-col items-center justify-center cursor-pointer">
         <div className="w-20 h-20 rounded-full bg-blue-50 flex items-center justify-center mb-4">
           {currentImage ? (
@@ -79,7 +79,7 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
           <img
             src={currentImage.url}
             alt="Preview"
-            className="max-h-32 max-w-full object-contain rounded-lg border border-gray-200"
+            className="max-h-32 max-w-full object-contain rounded-sm border border-gray-200"
           />
         </div>
       )}

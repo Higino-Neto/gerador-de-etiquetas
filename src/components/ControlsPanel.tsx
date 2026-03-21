@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Settings, Ruler, Grid3X3, AlignStartVertical, AlignCenterVertical, AlignHorizontalSpaceAround } from 'lucide-react';
-import { LabelConfig, LayoutMode, AlignmentMode } from '@/types';
+import { LabelConfig, AlignmentMode } from '@/types';
 
 interface ControlsPanelProps {
   config: LabelConfig;
@@ -28,11 +28,11 @@ export default function ControlsPanel({
   hasImage,
 }: ControlsPanelProps) {
   return (
-    <div className="bg-white rounded-xl p-6 space-y-6">
-      <div className="flex items-center gap-2 pb-4 border-b">
+    <div className="bg-white rounded-sm p-6 space-y-6 border border-1">
+      {/* <div className="flex items-center gap-2 pb-4 border-b">
         <Settings className="w-5 h-5 text-gray-500" />
         <h2 className="font-semibold text-gray-800">Configurações</h2>
-      </div>
+      </div> */}
 
       <div className="space-y-4">
         <div>
@@ -42,7 +42,7 @@ export default function ControlsPanel({
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => onConfigChange({ ...config, mode: 'manual' })}
-              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg border transition-all ${
+              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
                 config.mode === 'manual'
                   ? 'border-blue-500 bg-blue-50 text-blue-700'
                   : 'border-gray-200 text-gray-600 hover:border-gray-300'
@@ -53,7 +53,7 @@ export default function ControlsPanel({
             </button>
             <button
               onClick={() => onConfigChange({ ...config, mode: 'grid' })}
-              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg border transition-all ${
+              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
                 config.mode === 'grid'
                   ? 'border-blue-500 bg-blue-50 text-blue-700'
                   : 'border-gray-200 text-gray-600 hover:border-gray-300'
@@ -89,7 +89,7 @@ export default function ControlsPanel({
                   min="1"
                   max="200"
                   step="0.1"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
               
@@ -110,7 +110,7 @@ export default function ControlsPanel({
                   min="1"
                   max="200"
                   step="0.1"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -140,7 +140,7 @@ export default function ControlsPanel({
                   placeholder="5"
                   min="1"
                   max="20"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
               
@@ -160,7 +160,7 @@ export default function ControlsPanel({
                   placeholder="8"
                   min="1"
                   max="20"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
             </div>
@@ -183,7 +183,7 @@ export default function ControlsPanel({
               min="0"
               max="50"
               step="0.5"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
           
@@ -200,7 +200,7 @@ export default function ControlsPanel({
               min="0"
               max="20"
               step="0.5"
-              className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
 
@@ -213,7 +213,7 @@ export default function ControlsPanel({
                 <button
                   key={option.value}
                   onClick={() => onConfigChange({ ...config, alignment: option.value })}
-                  className={`flex flex-col items-center gap-1 px-3 py-2 rounded-lg border transition-all ${
+                  className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
                     config.alignment === option.value
                       ? 'border-blue-500 bg-blue-50 text-blue-700'
                       : 'border-gray-200 text-gray-600 hover:border-gray-300'
@@ -234,7 +234,7 @@ export default function ControlsPanel({
       </div>
 
       {layout && (
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 space-y-2">
+        <div className="bg-blue-50 border border-blue-200 rounded-sm p-4 space-y-2">
           <div className="flex justify-between items-center">
             <span className="text-sm text-gray-600">Total de etiquetas:</span>
             <span className="text-lg font-bold text-blue-600">{layout.totalLabels}</span>
@@ -249,7 +249,7 @@ export default function ControlsPanel({
       <button
         onClick={onGeneratePDF}
         disabled={!hasImage || isGenerating}
-        className={`w-full py-3 rounded-lg font-medium transition-all ${
+        className={`w-full py-3 rounded-sm font-medium transition-all ${
           !hasImage || isGenerating
             ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
             : 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800'
