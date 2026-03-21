@@ -25,6 +25,8 @@ export default function ImageUploader({ onImageSelect, currentImage }: ImageUplo
           width: img.width,
           height: img.height,
           aspectRatio,
+          crop: { enabled: false, x: 0, y: 0, width: img.width, height: img.height },
+          stretch: { enabled: false, scaleX: 1, scaleY: 1 },
         });
       };
       img.src = event.target?.result as string;

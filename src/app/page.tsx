@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import ImageUploader from '@/components/ImageUploader';
+import ImageEditor from '@/components/ImageEditor';
 import ControlsPanel from '@/components/ControlsPanel';
 import A4Preview from '@/components/A4Preview';
 import { ImageData, LabelConfig, LayoutResult } from '@/types';
@@ -16,7 +17,7 @@ const defaultConfig: LabelConfig = {
   margin: 5,
   gap: 2,
   columns: 5,
-  rows: 8,
+  rows: 5,
   alignment: 'between',
 };
 
@@ -77,6 +78,13 @@ export default function Home() {
               onImageSelect={handleImageSelect}
               currentImage={image}
             />
+            
+            {image && (
+              <ImageEditor
+                image={image}
+                onImageUpdate={setImage}
+              />
+            )}
             
             <ControlsPanel
               config={config}

@@ -85,7 +85,21 @@ export function calculateLayout(
   
   const usableWidth = A4.width - 2 * margin;
   const usableHeight = A4.height - 2 * margin;
-  const aspectRatio = image.aspectRatio;
+  
+  let effectiveWidth = image.width;
+  let effectiveHeight = image.height;
+  
+  if (image.crop.enabled && image.crop.width > 0 && image.crop.height > 0) {
+    effectiveWidth = Math.min(image.crop.width, image.width - image.crop.x);
+    effectiveHeight = Math.min(image.crop.height, image.height - image.crop.y);
+  }
+  
+  if (image.stretch.enabled) {
+    effectiveWidth *= image.stretch.scaleX;
+    effectiveHeight *= image.stretch.scaleY;
+  }
+  
+  const aspectRatio = effectiveWidth / effectiveHeight;
   
   if (mode === 'grid') {
     const defaultColumns = columns ?? 5;

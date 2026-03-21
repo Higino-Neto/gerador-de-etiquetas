@@ -8,6 +8,39 @@ async function loadImage(file: File): Promise<{ bytes: ArrayBuffer; type: string
   return { bytes, type };
 }
 
+function applyTransformations(
+  img: HTMLImageElement,
+  crop: { enabled: boolean; x: number; y: number; width: number; height: number },
+  stretch: { enabled: boolean; scaleX: number; scaleY: number }
+): { canvas: HTMLCanvasElement; width: number; height: number } {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d')!;
+
+  let sourceX = 0, sourceY = 0, sourceW = img.width, sourceH = img.height;
+
+  if (crop.enabled && crop.width > 0 && crop.height > 0) {
+    sourceX = crop.x;
+    sourceY = crop.y;
+    sourceW = Math.min(crop.width, img.width - crop.x);
+    sourceH = Math.min(crop.height, img.height - crop.y);
+  }
+
+  let drawW = sourceW;
+  let drawH = sourceH;
+
+  if (stretch.enabled) {
+    drawW = sourceW * stretch.scaleX;
+    drawH = sourceH * stretch.scaleY;
+  }
+
+  canvas.width = drawW;
+  canvas.height = drawH;
+  
+  ctx.drawImage(img, sourceX, sourceY, sourceW, sourceH, 0, 0, drawW, drawH);
+
+  return { canvas, width: drawW, height: drawH };
+}
+
 export async function generatePDF(
   image: ImageData,
   layout: LayoutResult,
@@ -23,21 +56,22 @@ export async function generatePDF(
   
   const { bytes, type } = await loadImage(image.file);
   
+  const img = new window.Image();
+  img.src = image.url;
+  await new Promise((resolve) => { img.onload = resolve; });
+
+  const crop = image.crop || { enabled: false, x: 0, y: 0, width: img.width, height: img.height };
+  const stretch = image.stretch || { enabled: false, scaleX: 1, scaleY: 1 };
+
+  const { canvas: processedCanvas, width: processedWidth, height: processedHeight } = applyTransformations(img, crop, stretch);
+
   let embeddedImage;
-  if (type === 'image/png') {
+  if (type === 'image/png' && !crop.enabled && !stretch.enabled) {
     embeddedImage = await pdfDoc.embedPng(bytes);
-  } else if (type === 'image/jpeg' || type === 'image/jpg') {
+  } else if ((type === 'image/jpeg' || type === 'image/jpg') && !crop.enabled && !stretch.enabled) {
     embeddedImage = await pdfDoc.embedJpg(bytes);
   } else {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d')!;
-    const img = new window.Image();
-    img.src = image.url;
-    await new Promise((resolve) => { img.onload = resolve; });
-    canvas.width = img.width;
-    canvas.height = img.height;
-    ctx.drawImage(img, 0, 0);
-    const pngDataUrl = canvas.toDataURL('image/png');
+    const pngDataUrl = processedCanvas.toDataURL('image/png');
     const base64 = pngDataUrl.split(',')[1];
     const binaryString = atob(base64);
     const pngBytes = new Uint8Array(binaryString.length);
@@ -48,7 +82,7 @@ export async function generatePDF(
   }
   
   const imgDims = embeddedImage.scale(1);
-  const imgAspectRatio = imgDims.width / imgDims.height;
+  const effectiveAspectRatio = processedWidth / processedHeight;
   
   const labelWidthPx = mmToPx(layout.labelWidth);
   const labelHeightPx = mmToPx(layout.labelHeight);
@@ -56,10 +90,10 @@ export async function generatePDF(
   let drawWidth = labelWidthPx;
   let drawHeight = labelHeightPx;
   
-  if (imgAspectRatio > layout.labelWidth / layout.labelHeight) {
-    drawHeight = labelWidthPx / imgAspectRatio;
+  if (effectiveAspectRatio > layout.labelWidth / layout.labelHeight) {
+    drawHeight = labelWidthPx / effectiveAspectRatio;
   } else {
-    drawWidth = labelHeightPx * imgAspectRatio;
+    drawWidth = labelHeightPx * effectiveAspectRatio;
   }
   
   for (let i = 0; i < layout.totalLabels; i++) {

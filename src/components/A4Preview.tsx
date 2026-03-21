@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ImageData, LayoutResult } from '@/types';
 import { getImagePosition } from '@/lib/layoutCalculator';
 import { ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
@@ -15,6 +15,52 @@ interface A4PreviewProps {
 export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps) {
   const [scale, setScale] = useState(1.5);
   const [fitToView, setFitToView] = useState(false);
+  const [processedImageUrl, setProcessedImageUrl] = useState<string | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    if (!image) {
+      setProcessedImageUrl(null);
+      return;
+    }
+
+    const img = new window.Image();
+    img.src = image.url;
+    img.onload = () => {
+      imgRef.current = img;
+      applyTransformations(img, image);
+    };
+  }, [image?.url, image?.crop, image?.stretch]);
+
+  const applyTransformations = (img: HTMLImageElement, imgData: ImageData) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const crop = imgData.crop || { enabled: false, x: 0, y: 0, width: img.width, height: img.height };
+    const stretch = imgData.stretch || { enabled: false, scaleX: 1, scaleY: 1 };
+
+    let sourceX = 0, sourceY = 0, sourceW = img.width, sourceH = img.height;
+
+    if (crop.enabled && crop.width > 0 && crop.height > 0) {
+      sourceX = crop.x;
+      sourceY = crop.y;
+      sourceW = Math.min(crop.width, img.width - crop.x);
+      sourceH = Math.min(crop.height, img.height - crop.y);
+    }
+
+    let drawW = sourceW * (stretch.enabled ? stretch.scaleX : 1);
+    let drawH = sourceH * (stretch.enabled ? stretch.scaleY : 1);
+
+    canvas.width = drawW;
+    canvas.height = drawH;
+    ctx.drawImage(img, sourceX, sourceY, sourceW, sourceH, 0, 0, drawW, drawH);
+
+    setProcessedImageUrl(canvas.toDataURL('image/png'));
+  };
 
   const baseScale = fitToView ? 2.5 : scale;
   const A4width = 210 * baseScale;
@@ -43,48 +89,8 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
           </span>
         )}
       </div>
-
-      <div className="flex items-center justify-between mb-4 bg-gray-50 rounded-lg p-2 gap-2">
-        <div className="flex items-center gap-1">
-          <button
-            onClick={() => setScale(Math.max(0.5, scale - 0.25))}
-            className="p-2 rounded hover:bg-gray-200 transition-colors"
-            title="Zoom out"
-          >
-            <ZoomOut className="w-4 h-4 text-gray-600" />
-          </button>
-          <span className="text-sm text-gray-600 min-w-[50px] text-center">
-            {Math.round(baseScale * 100)}%
-          </span>
-          <button
-            onClick={() => setScale(Math.min(4, scale + 0.25))}
-            className="p-2 rounded hover:bg-gray-200 transition-colors"
-            title="Zoom in"
-          >
-            <ZoomIn className="w-4 h-4 text-gray-600" />
-          </button>
-        </div>
-        
-        <div className="flex items-center gap-2">
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={fitToView}
-              onChange={(e) => setFitToView(e.target.checked)}
-              className="w-4 h-4 text-blue-600 rounded border-gray-300"
-            />
-            <span className="text-xs text-gray-600">Ajustar à tela</span>
-          </label>
-        </div>
-        
-        <button
-          onClick={() => setScale(1.5)}
-          className="p-2 rounded hover:bg-gray-200 transition-colors"
-          title="Reset zoom"
-        >
-          <Maximize2 className="w-4 h-4 text-gray-600" />
-        </button>
-      </div>
+      
+      <canvas ref={canvasRef} className="hidden" />
       
       <div className="overflow-auto max-h-[600px] bg-gray-100 rounded-lg p-4">
         <div className="flex justify-center">
@@ -127,7 +133,7 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
                       }}
                     >
                       <img
-                        src={image.url}
+                        src={processedImageUrl || image.url}
                         alt=""
                         className="w-full h-full object-cover"
                         style={{

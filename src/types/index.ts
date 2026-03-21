@@ -1,9 +1,25 @@
+export interface CropConfig {
+  enabled: boolean;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface StretchConfig {
+  enabled: boolean;
+  scaleX: number;
+  scaleY: number;
+}
+
 export interface ImageData {
   file: File;
   url: string;
   width: number;
   height: number;
   aspectRatio: number;
+  crop: CropConfig;
+  stretch: StretchConfig;
 }
 
 export type LayoutMode = 'manual' | 'grid';
