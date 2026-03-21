@@ -430,7 +430,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
               </div>
 
               <div className="border-t pt-4">
-                <p className="text-xs text-gray-500 mb-2">Presets快速:</p>
+                <p className="text-xs text-gray-500 mb-2">Presets:</p>
                 <div className="grid grid-cols-2 gap-2">
                   {presetStretchOptions.map((preset) => (
                     <button
