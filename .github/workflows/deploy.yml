@@ -1,49 +1,37 @@
-name: Deploy Next.js to GitHub Pages
+name: deploy
 
 on:
   push:
-    branches: [main]
-
-permissions:
-  pages: write
-  id-token: write
+    branches:
+      - master
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
+    permissions:
+      pages: write
+      id-token: write
+
     steps:
-      - name: Checkout
+      - name: checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: setup node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
 
-      - name: Install deps
+      - name: install
         run: npm install
 
-      - name: Build
+      - name: build
         run: npm run build
 
-      - name: Export static
-        run: npx next export
-
-      - name: Upload artifact
+      - name: upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy
-        id: deployment
+      - name: deploy
         uses: actions/deploy-pages@v4
