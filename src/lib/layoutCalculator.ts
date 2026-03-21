@@ -1,7 +1,6 @@
-import { ImageData, LabelConfig, LayoutResult, A4Dimensions } from '@/types';
+import { ImageData, LabelConfig, LayoutResult, PageFormat, PAGE_FORMATS } from '@/types';
 
 export const MM_TO_PX = 3.7795275591;
-export const A4: A4Dimensions = { width: 210, height: 297 };
 
 export function pxToMm(px: number): number {
   return px / MM_TO_PX;
@@ -9,6 +8,18 @@ export function pxToMm(px: number): number {
 
 export function mmToPx(mm: number): number {
   return mm * MM_TO_PX;
+}
+
+export function getPageDimensions(config: LabelConfig): PageFormat {
+  if (config.pageFormat === 'custom') {
+    return {
+      id: 'custom',
+      name: 'Personalizado',
+      width: config.customWidth ?? 210,
+      height: config.customHeight ?? 297,
+    };
+  }
+  return PAGE_FORMATS.find(f => f.id === config.pageFormat) ?? PAGE_FORMATS[0];
 }
 
 function calculatePositions(
@@ -83,8 +94,9 @@ export function calculateLayout(
 ): LayoutResult {
   const { mode, labelWidth, labelHeight, margin, gap, columns, rows, alignment } = config;
   
-  const usableWidth = A4.width - 2 * margin;
-  const usableHeight = A4.height - 2 * margin;
+  const pageDimensions = getPageDimensions(config);
+  const usableWidth = pageDimensions.width - 2 * margin;
+  const usableHeight = pageDimensions.height - 2 * margin;
   
   let effectiveWidth = image.width;
   let effectiveHeight = image.height;

@@ -1,23 +1,25 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { ImageData, LayoutResult } from '@/types';
-import { getImagePosition } from '@/lib/layoutCalculator';
+import { ImageData, LayoutResult, LabelConfig, PAGE_FORMATS } from '@/types';
+import { getImagePosition, getPageDimensions } from '@/lib/layoutCalculator';
 import { ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
 
 interface A4PreviewProps {
   image: ImageData | null;
   layout: LayoutResult | null;
-  margin: number;
-  gap: number;
+  config: LabelConfig;
 }
 
-export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps) {
+export default function A4Preview({ image, layout, config }: A4PreviewProps) {
   const [scale, setScale] = useState(1.5);
   const [fitToView, setFitToView] = useState(false);
   const [processedImageUrl, setProcessedImageUrl] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
+
+  const pageDimensions = getPageDimensions(config);
+  const pageFormat = PAGE_FORMATS.find(f => f.id === config.pageFormat) ?? { name: 'Personalizado', width: pageDimensions.width, height: pageDimensions.height };
 
   useEffect(() => {
     if (!image) {
@@ -63,8 +65,8 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
   };
 
   const baseScale = fitToView ? 2.5 : scale;
-  const A4width = 210 * baseScale;
-  const A4height = 297 * baseScale;
+  const pageWidth = pageDimensions.width * baseScale;
+  const pageHeight = pageDimensions.height * baseScale;
 
   if (!image) {
     return (
@@ -82,7 +84,7 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
   return (
     <div className="bg-white rounded-sm p-4 border border-1">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="font-semibold text-gray-800">Preview A4</h2>
+        <h2 className="font-semibold text-gray-800">Preview</h2>
         {layout && (
           <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
             {layout.columns} × {layout.rows} = {layout.totalLabels} etiquetas
@@ -97,8 +99,8 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
           <div
             className="relative bg-white shadow-xl rounded"
             style={{
-              width: A4width,
-              height: A4height,
+              width: pageWidth,
+              height: pageHeight,
               border: '2px solid #374151',
             }}
           >
@@ -107,16 +109,16 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
                 <div
                   className="absolute bg-white"
                   style={{
-                    left: margin * baseScale,
-                    top: margin * baseScale,
-                    right: margin * baseScale,
-                    bottom: margin * baseScale,
+                    left: config.margin * baseScale,
+                    top: config.margin * baseScale,
+                    right: config.margin * baseScale,
+                    bottom: config.margin * baseScale,
                     border: '2px dashed #9ca3af',
                   }}
                 />
                 
                 {Array.from({ length: layout.totalLabels }).map((_, i) => {
-                  const pos = getImagePosition(i, layout, margin);
+                  const pos = getImagePosition(i, layout, config.margin);
                   const labelW = layout.labelWidth * baseScale;
                   const labelH = layout.labelHeight * baseScale;
                   
@@ -152,7 +154,7 @@ export default function A4Preview({ image, layout, margin, gap }: A4PreviewProps
 
       {layout && (
         <div className="mt-4 flex justify-center gap-6 text-sm text-gray-600">
-          <span className="font-medium">210mm × 297mm (A4)</span>
+          <span className="font-medium">{pageFormat.name} ({pageDimensions.width.toFixed(0)}mm × {pageDimensions.height.toFixed(0)}mm)</span>
           <span>•</span>
           <span>{layout.labelWidth.toFixed(1)} × {layout.labelHeight.toFixed(1)} mm por etiqueta</span>
         </div>

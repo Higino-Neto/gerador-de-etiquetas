@@ -5,8 +5,8 @@ import ImageUploader from '@/components/ImageUploader';
 import ImageEditor from '@/components/ImageEditor';
 import ControlsPanel from '@/components/ControlsPanel';
 import A4Preview from '@/components/A4Preview';
-import { ImageData, LabelConfig, LayoutResult } from '@/types';
-import { calculateLayout } from '@/lib/layoutCalculator';
+import { ImageData, LabelConfig, LayoutResult, PAGE_FORMATS } from '@/types';
+import { calculateLayout, getPageDimensions } from '@/lib/layoutCalculator';
 import { generatePDF, downloadPDF } from '@/lib/pdfGenerator';
 import { Layers } from 'lucide-react';
 
@@ -19,6 +19,9 @@ const defaultConfig: LabelConfig = {
   columns: 5,
   rows: 5,
   alignment: 'between',
+  pageFormat: 'a4-portrait',
+  customWidth: null,
+  customHeight: null,
 };
 
 export default function Home() {
@@ -45,7 +48,7 @@ export default function Home() {
     setIsGenerating(true);
     try {
       await new Promise(resolve => setTimeout(resolve, 100));
-      const pdfBytes = await generatePDF(image, layout, config.margin, config.gap);
+      const pdfBytes = await generatePDF(image, layout, config);
       const timestamp = new Date().toISOString().slice(0, 10);
       downloadPDF(pdfBytes, `etiquetas-${layout.totalLabels}x-${timestamp}.pdf`);
     } catch (error) {
@@ -53,7 +56,7 @@ export default function Home() {
     } finally {
       setIsGenerating(false);
     }
-  }, [image, layout, config.margin, config.gap]);
+  }, [image, layout, config]);
 
   return (
     <div className="min-h-screen">
@@ -65,7 +68,7 @@ export default function Home() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-gray-900">Gerador de Etiquetas</h1>
-              <p className="text-sm text-gray-500">Preencha páginas A4 com suas imagens</p>
+              <p className="text-sm text-gray-500">Preencha páginas com suas imagens</p>
             </div>
           </div>
         </div>
@@ -100,8 +103,7 @@ export default function Home() {
             <A4Preview
               image={image}
               layout={layout}
-              margin={config.margin}
-              gap={config.gap}
+              config={config}
             />
 
             {layout && image && (
@@ -136,6 +138,10 @@ export default function Home() {
                     <strong>Área útil:</strong>{' '}
                     {layout.usableWidth.toFixed(1)}mm × {layout.usableHeight.toFixed(1)}mm
                   </p>
+                  <p className="mt-1">
+                    <strong>Formato:</strong>{' '}
+                    {PAGE_FORMATS.find(f => f.id === config.pageFormat)?.name ?? 'Personalizado'} ({getPageDimensions(config).width.toFixed(0)}mm × {getPageDimensions(config).height.toFixed(0)}mm)
+                  </p>
                 </div>
               </div>
             )}
@@ -145,7 +151,7 @@ export default function Home() {
 
       <footer className="border-t bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 py-6 text-center text-sm text-gray-500">
-          Gerador de Etiquetas A4 • Maximize o uso do espaço disponível
+          Gerador de Etiquetas • Suporta A4, A3, A5, Letter, Legal e mais
         </div>
       </footer>
     </div>

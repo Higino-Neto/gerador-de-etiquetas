@@ -1,6 +1,6 @@
 import { PDFDocument } from 'pdf-lib';
-import { ImageData, LayoutResult } from '@/types';
-import { mmToPx, getImagePosition } from './layoutCalculator';
+import { ImageData, LayoutResult, LabelConfig } from '@/types';
+import { mmToPx, getImagePosition, getPageDimensions } from './layoutCalculator';
 
 async function loadImage(file: File): Promise<{ bytes: ArrayBuffer; type: string }> {
   const bytes = await file.arrayBuffer();
@@ -44,13 +44,13 @@ function applyTransformations(
 export async function generatePDF(
   image: ImageData,
   layout: LayoutResult,
-  margin: number,
-  gap: number
+  config: LabelConfig
 ): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
   
-  const pageWidth = mmToPx(210);
-  const pageHeight = mmToPx(297);
+  const pageDimensions = getPageDimensions(config);
+  const pageWidth = mmToPx(pageDimensions.width);
+  const pageHeight = mmToPx(pageDimensions.height);
   
   const page = pdfDoc.addPage([pageWidth, pageHeight]);
   
@@ -97,7 +97,7 @@ export async function generatePDF(
   }
   
   for (let i = 0; i < layout.totalLabels; i++) {
-    const pos = getImagePosition(i, layout, margin);
+    const pos = getImagePosition(i, layout, config.margin);
     const x = mmToPx(pos.x);
     const y = pageHeight - mmToPx(pos.y) - drawHeight;
     
