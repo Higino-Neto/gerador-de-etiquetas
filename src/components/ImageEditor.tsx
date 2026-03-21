@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Crop, Maximize2, RotateCw, X, Move, ZoomIn, Check } from 'lucide-react';
+import { Crop, Maximize2, RotateCw, Move, ZoomIn, ChevronDown, ChevronRight, Minus, Plus } from 'lucide-react';
 import { ImageData, CropConfig, StretchConfig } from '@/types';
 
 interface ImageEditorProps {
@@ -26,6 +26,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
   });
   const [previewSize, setPreviewSize] = useState({ width: 0, height: 0 });
   const [stretchPreviewSize, setStretchPreviewSize] = useState({ width: 0, height: 0 });
+  const [advancedStretch, setAdvancedStretch] = useState(false);
   
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -251,6 +252,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
     };
     setCropArea(resetCrop);
     setStretchConfig(resetStretch);
+    setAdvancedStretch(false);
     onImageUpdate({
       ...image,
       crop: resetCrop,
@@ -258,15 +260,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
     });
   };
 
-  const presetStretchOptions = [
-    { label: 'Normal', scaleX: 1, scaleY: 1 },
-    { label: 'Achatar X', scaleX: 1.5, scaleY: 1 },
-    { label: 'Achatar Y', scaleX: 1, scaleY: 1.5 },
-    { label: 'Esticar X', scaleX: 0.7, scaleY: 1 },
-    { label: 'Esticar Y', scaleX: 1, scaleY: 0.7 },
-    { label: 'Muito Achatar X', scaleX: 2, scaleY: 1 },
-    { label: 'Muito Achatar Y', scaleX: 1, scaleY: 2 },
-  ];
+
 
   return (
     <div className="bg-white rounded-sm border border-gray-200 p-4">
@@ -402,7 +396,7 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
             <>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <span className="text-sm text-gray-600 w-20">Eixo X:</span>
+                  <span className="text-sm text-gray-600 w-16">Eixo X:</span>
                   <input
                     type="range"
                     min="0.3"
@@ -410,12 +404,12 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                     step="0.1"
                     value={stretchConfig.scaleX}
                     onChange={(e) => handleStretchChange('scaleX', parseFloat(e.target.value))}
-                    className="flex-1 h-2 bg-gray-200 rounded-sm appearance-none cursor-pointer"
+                    className="flex-1 h-2 bg-gray-200 rounded-sm appearance-none cursor-pointer accent-blue-600"
                   />
                   <span className="text-sm font-medium w-12 text-right">{stretchConfig.scaleX.toFixed(1)}x</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm text-gray-600 w-20">Eixo Y:</span>
+                  <span className="text-sm text-gray-600 w-16">Eixo Y:</span>
                   <input
                     type="range"
                     min="0.3"
@@ -423,35 +417,16 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                     step="0.1"
                     value={stretchConfig.scaleY}
                     onChange={(e) => handleStretchChange('scaleY', parseFloat(e.target.value))}
-                    className="flex-1 h-2 bg-gray-200 rounded-sm appearance-none cursor-pointer"
+                    className="flex-1 h-2 bg-gray-200 rounded-sm appearance-none cursor-pointer accent-blue-600"
                   />
                   <span className="text-sm font-medium w-12 text-right">{stretchConfig.scaleY.toFixed(1)}x</span>
-                </div>
-              </div>
-
-              <div className="border-t pt-4">
-                <p className="text-xs text-gray-500 mb-2">Presets:</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {presetStretchOptions.map((preset) => (
-                    <button
-                      key={preset.label}
-                      onClick={() => handleStretchChange('scaleX', preset.scaleX)}
-                      className={`py-2 px-3 text-xs rounded-sm transition-colors ${
-                        stretchConfig.scaleX === preset.scaleX && stretchConfig.scaleY === preset.scaleY
-                          ? 'bg-blue-500 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                      }`}
-                    >
-                      {preset.label}
-                    </button>
-                  ))}
                 </div>
               </div>
 
               <div className="bg-gray-50 rounded-sm p-3 text-sm">
                 <div className="flex items-center gap-2 mb-2">
                   <ZoomIn className="w-4 h-4 text-gray-500" />
-                  <span className="text-gray-500">Preview em tempo real:</span>
+                  <span className="text-gray-500">Preview:</span>
                 </div>
                 <div className="flex justify-center">
                   <canvas
@@ -466,9 +441,105 @@ export default function ImageEditor({ image, onImageUpdate }: ImageEditorProps) 
                 </div>
                 <p className="text-xs text-gray-400 mt-2 text-center">
                   {stretchConfig.scaleX !== 1 || stretchConfig.scaleY !== 1
-                    ? `Dimensão final: ${Math.round(image.width * stretchConfig.scaleX)} x ${Math.round(image.height * stretchConfig.scaleY)} px`
-                    : `Dimensão original: ${image.width} x ${image.height} px`}
+                    ? `${Math.round(image.width * stretchConfig.scaleX)} x ${Math.round(image.height * stretchConfig.scaleY)} px`
+                    : `${image.width} x ${image.height} px`}
                 </p>
+              </div>
+
+              <div className="border-t pt-3">
+                <button
+                  onClick={() => setAdvancedStretch(prev => !prev)}
+                  className="flex items-center gap-2 text-xs text-slate-500 hover:text-slate-700 transition-colors"
+                >
+                  {advancedStretch ? (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  )}
+                  Ajuste avançado
+                </button>
+
+                {advancedStretch && (
+                  <div className="mt-3 space-y-3">
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-xs text-slate-500">Eixo X</span>
+                        <input
+                          type="number"
+                          value={stretchConfig.scaleX}
+                          onChange={(e) => {
+                            const val = parseFloat(e.target.value) || 1;
+                            handleStretchChange('scaleX', Math.max(0.1, Math.min(5, val)));
+                          }}
+                          step="0.01"
+                          className="w-16 px-2 py-1 text-xs text-right border border-slate-200 rounded focus:outline-none focus:border-blue-500"
+                        />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => handleStretchChange('scaleX', Math.max(0.1, stretchConfig.scaleX - 0.05))}
+                          className="w-6 h-6 flex items-center justify-center text-slate-500 bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <input
+                          type="range"
+                          min="0.1"
+                          max="5"
+                          step="0.01"
+                          value={stretchConfig.scaleX}
+                          onChange={(e) => handleStretchChange('scaleX', parseFloat(e.target.value))}
+                          className="flex-1 h-1.5 bg-slate-200 rounded-full appearance-none cursor-pointer accent-blue-600"
+                        />
+                        <button
+                          onClick={() => handleStretchChange('scaleX', Math.min(5, stretchConfig.scaleX + 0.05))}
+                          className="w-6 h-6 flex items-center justify-center text-slate-500 bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-xs text-slate-500">Eixo Y</span>
+                        <input
+                          type="number"
+                          value={stretchConfig.scaleY}
+                          onChange={(e) => {
+                            const val = parseFloat(e.target.value) || 1;
+                            handleStretchChange('scaleY', Math.max(0.1, Math.min(5, val)));
+                          }}
+                          step="0.01"
+                          className="w-16 px-2 py-1 text-xs text-right border border-slate-200 rounded focus:outline-none focus:border-blue-500"
+                        />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => handleStretchChange('scaleY', Math.max(0.1, stretchConfig.scaleY - 0.05))}
+                          className="w-6 h-6 flex items-center justify-center text-slate-500 bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                        >
+                          <Minus className="w-3 h-3" />
+                        </button>
+                        <input
+                          type="range"
+                          min="0.1"
+                          max="5"
+                          step="0.01"
+                          value={stretchConfig.scaleY}
+                          onChange={(e) => handleStretchChange('scaleY', parseFloat(e.target.value))}
+                          className="flex-1 h-1.5 bg-slate-200 rounded-full appearance-none cursor-pointer accent-blue-600"
+                        />
+                        <button
+                          onClick={() => handleStretchChange('scaleY', Math.min(5, stretchConfig.scaleY + 0.05))}
+                          className="w-6 h-6 flex items-center justify-center text-slate-500 bg-slate-100 hover:bg-slate-200 rounded transition-colors"
+                        >
+                          <Plus className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </>
           )}
