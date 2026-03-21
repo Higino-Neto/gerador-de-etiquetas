@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
-  basePath: "/gerador_de_etiquetas",
-  assetPrefix: "/gerador_de_etiquetas",
+  basePath: "/gerador-de-etiquetas",
+  assetPrefix: "/gerador-de-etiquetas",
   webpack: (config) => {
     config.resolve.alias.canvas = false;
     return config;
