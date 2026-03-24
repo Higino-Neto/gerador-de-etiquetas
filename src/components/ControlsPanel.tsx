@@ -1,22 +1,50 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Settings, Ruler, Grid3X3, AlignStartVertical, AlignCenterVertical, AlignHorizontalSpaceAround, FileText } from 'lucide-react';
-import { LabelConfig, AlignmentMode, PAGE_FORMATS } from '@/types';
+import React from "react";
+import {
+  Settings,
+  Ruler,
+  Grid3X3,
+  AlignStartVertical,
+  AlignCenterVertical,
+  AlignHorizontalSpaceAround,
+  FileText,
+} from "lucide-react";
+import { LabelConfig, AlignmentMode, PAGE_FORMATS } from "@/types";
 
 interface ControlsPanelProps {
   config: LabelConfig;
   onConfigChange: (config: LabelConfig) => void;
-  layout: { totalLabels: number; labelWidth: number; labelHeight: number } | null;
+  layout: {
+    totalLabels: number;
+    labelWidth: number;
+    labelHeight: number;
+  } | null;
   onGeneratePDF: () => void;
   isGenerating: boolean;
   hasImage: boolean;
 }
 
-const alignmentOptions: { value: AlignmentMode; icon: React.ReactNode; label: string }[] = [
-  { value: 'start', icon: <AlignStartVertical className="w-4 h-4" />, label: 'Início' },
-  { value: 'center', icon: <AlignCenterVertical className="w-4 h-4" />, label: 'Centro' },
-  { value: 'between', icon: <AlignHorizontalSpaceAround className="w-4 h-4" />, label: 'Entre' },
+const alignmentOptions: {
+  value: AlignmentMode;
+  icon: React.ReactNode;
+  label: string;
+}[] = [
+  {
+    value: "start",
+    icon: <AlignStartVertical className="w-4 h-4" />,
+    label: "Início",
+  },
+  {
+    value: "center",
+    icon: <AlignCenterVertical className="w-4 h-4" />,
+    label: "Centro",
+  },
+  {
+    value: "between",
+    icon: <AlignHorizontalSpaceAround className="w-4 h-4" />,
+    label: "Entre",
+  },
 ];
 
 export default function ControlsPanel({
@@ -27,8 +55,8 @@ export default function ControlsPanel({
   isGenerating,
   hasImage,
 }: ControlsPanelProps) {
-  const isCustomFormat = config.pageFormat === 'custom';
-  const standardFormats = PAGE_FORMATS.filter(f => f.id !== 'custom');
+  const isCustomFormat = config.pageFormat === "custom";
+  const standardFormats = PAGE_FORMATS.filter((f) => f.id !== "custom");
 
   return (
     <div className="bg-white rounded-sm p-6 space-y-6 border border-1">
@@ -42,8 +70,10 @@ export default function ControlsPanel({
           </div>
           <select
             value={config.pageFormat}
-            onChange={(e) => onConfigChange({ ...config, pageFormat: e.target.value })}
-            className="w-full pl-10 pr-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white"
+            onChange={(e) =>
+              onConfigChange({ ...config, pageFormat: e.target.value })
+            }
+            className="cursor-pointer w-full pl-10 pr-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent appearance-none bg-white"
           >
             {PAGE_FORMATS.map((format) => (
               <option key={format.id} value={format.id}>
@@ -51,8 +81,11 @@ export default function ControlsPanel({
               </option>
             ))}
           </select>
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+            <FileText className="w-4 h-4 text-gray-400" />
+          </div>
         </div>
-        
+
         {isCustomFormat && (
           <div className="mt-3 grid grid-cols-2 gap-3">
             <div>
@@ -61,11 +94,13 @@ export default function ControlsPanel({
               </label>
               <input
                 type="number"
-                value={config.customWidth ?? ''}
+                value={config.customWidth ?? ""}
                 onChange={(e) =>
                   onConfigChange({
                     ...config,
-                    customWidth: e.target.value ? parseFloat(e.target.value) : null,
+                    customWidth: e.target.value
+                      ? parseFloat(e.target.value)
+                      : null,
                   })
                 }
                 placeholder="210"
@@ -81,11 +116,13 @@ export default function ControlsPanel({
               </label>
               <input
                 type="number"
-                value={config.customHeight ?? ''}
+                value={config.customHeight ?? ""}
                 onChange={(e) =>
                   onConfigChange({
                     ...config,
-                    customHeight: e.target.value ? parseFloat(e.target.value) : null,
+                    customHeight: e.target.value
+                      ? parseFloat(e.target.value)
+                      : null,
                   })
                 }
                 placeholder="297"
@@ -106,36 +143,37 @@ export default function ControlsPanel({
           </label>
           <div className="grid grid-cols-2 gap-2">
             <button
-              onClick={() => onConfigChange({ ...config, mode: 'manual' })}
+              onClick={() => onConfigChange({ ...config, mode: "grid" })}
               className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
-                config.mode === 'manual'
-                  ? 'border-blue-500 bg-blue-50 text-blue-700'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-300'
-              }`}
-            >
-              <Ruler className="w-4 h-4" />
-              <span className="text-xs">Manual</span>
-            </button>
-            <button
-              onClick={() => onConfigChange({ ...config, mode: 'grid' })}
-              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
-                config.mode === 'grid'
-                  ? 'border-blue-500 bg-blue-50 text-blue-700'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                config.mode === "grid"
+                  ? "border-blue-500 bg-blue-50 text-blue-700"
+                  : "border-gray-200 text-gray-600 hover:border-gray-300"
               }`}
             >
               <Grid3X3 className="w-4 h-4" />
               <span className="text-xs">Grid</span>
             </button>
+            <button
+              onClick={() => onConfigChange({ ...config, mode: "manual" })}
+              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
+                config.mode === "manual"
+                  ? "border-blue-500 bg-blue-50 text-blue-700"
+                  : "border-gray-200 text-gray-600 hover:border-gray-300"
+              }`}
+            >
+              <Ruler className="w-4 h-4" />
+              <span className="text-xs">Manual</span>
+            </button>
           </div>
         </div>
 
-        {config.mode === 'manual' && (
+        {config.mode === "manual" && (
           <div className="space-y-3">
             <p className="text-xs text-gray-500">
-              Informe a largura OU altura. O sistema calcula o resto mantendo a proporção.
+              Informe a largura OU altura. O sistema calcula o resto mantendo a
+              proporção.
             </p>
-            
+
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
@@ -143,11 +181,13 @@ export default function ControlsPanel({
                 </label>
                 <input
                   type="number"
-                  value={config.labelWidth ?? ''}
+                  value={config.labelWidth ?? ""}
                   onChange={(e) =>
                     onConfigChange({
                       ...config,
-                      labelWidth: e.target.value ? parseFloat(e.target.value) : null,
+                      labelWidth: e.target.value
+                        ? parseFloat(e.target.value)
+                        : null,
                     })
                   }
                   placeholder="20"
@@ -157,18 +197,20 @@ export default function ControlsPanel({
                   className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
                   Altura (mm)
                 </label>
                 <input
                   type="number"
-                  value={config.labelHeight ?? ''}
+                  value={config.labelHeight ?? ""}
                   onChange={(e) =>
                     onConfigChange({
                       ...config,
-                      labelHeight: e.target.value ? parseFloat(e.target.value) : null,
+                      labelHeight: e.target.value
+                        ? parseFloat(e.target.value)
+                        : null,
                     })
                   }
                   placeholder="10"
@@ -182,12 +224,12 @@ export default function ControlsPanel({
           </div>
         )}
 
-        {config.mode === 'grid' && (
+        {config.mode === "grid" && (
           <div className="space-y-3">
             <p className="text-xs text-gray-500">
               Defina o número de colunas e linhas.
             </p>
-            
+
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
@@ -195,7 +237,7 @@ export default function ControlsPanel({
                 </label>
                 <input
                   type="number"
-                  value={config.columns ?? ''}
+                  value={config.columns ?? ""}
                   onChange={(e) =>
                     onConfigChange({
                       ...config,
@@ -208,14 +250,14 @@ export default function ControlsPanel({
                   className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-xs font-medium text-gray-600 mb-1">
                   Linhas
                 </label>
                 <input
                   type="number"
-                  value={config.rows ?? ''}
+                  value={config.rows ?? ""}
                   onChange={(e) =>
                     onConfigChange({
                       ...config,
@@ -233,8 +275,10 @@ export default function ControlsPanel({
         )}
 
         <div className="border-t pt-4 space-y-3">
-          <h3 className="text-sm font-medium text-gray-700">Margens e Espaçamento</h3>
-          
+          <h3 className="text-sm font-medium text-gray-700">
+            Margens e Espaçamento
+          </h3>
+
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
               Margem da página (mm)
@@ -243,7 +287,10 @@ export default function ControlsPanel({
               type="number"
               value={config.margin}
               onChange={(e) =>
-                onConfigChange({ ...config, margin: parseFloat(e.target.value) || 0 })
+                onConfigChange({
+                  ...config,
+                  margin: parseFloat(e.target.value) || 0,
+                })
               }
               min="0"
               max="50"
@@ -251,7 +298,7 @@ export default function ControlsPanel({
               className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
           </div>
-          
+
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
               Espaçamento entre etiquetas (mm)
@@ -260,7 +307,10 @@ export default function ControlsPanel({
               type="number"
               value={config.gap}
               onChange={(e) =>
-                onConfigChange({ ...config, gap: parseFloat(e.target.value) || 0 })
+                onConfigChange({
+                  ...config,
+                  gap: parseFloat(e.target.value) || 0,
+                })
               }
               min="0"
               max="20"
@@ -277,11 +327,13 @@ export default function ControlsPanel({
               {alignmentOptions.map((option) => (
                 <button
                   key={option.value}
-                  onClick={() => onConfigChange({ ...config, alignment: option.value })}
+                  onClick={() =>
+                    onConfigChange({ ...config, alignment: option.value })
+                  }
                   className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
                     config.alignment === option.value
-                      ? 'border-blue-500 bg-blue-50 text-blue-700'
-                      : 'border-gray-200 text-gray-600 hover:border-gray-300'
+                      ? "border-blue-500 bg-blue-50 text-blue-700"
+                      : "border-gray-200 text-gray-600 hover:border-gray-300"
                   }`}
                 >
                   {option.icon}
@@ -290,46 +342,64 @@ export default function ControlsPanel({
               ))}
             </div>
             <p className="text-xs text-gray-500 mt-1">
-              {config.alignment === 'start' && 'Alinha ao início das margens'}
-              {config.alignment === 'center' && 'Centraliza na página'}
-              {config.alignment === 'between' && 'Espaçamento igual entre etiquetas'}
+              {config.alignment === "start" && "Alinha ao início das margens"}
+              {config.alignment === "center" && "Centraliza na página"}
+              {config.alignment === "between" &&
+                "Espaçamento igual entre etiquetas"}
             </p>
           </div>
         </div>
       </div>
 
-      {layout && (
+      {/* {layout && (
         <div className="bg-blue-50 border border-blue-200 rounded-sm p-4 space-y-2">
           <div className="flex justify-between items-center">
             <span className="text-sm text-gray-600">Total de etiquetas:</span>
-            <span className="text-lg font-bold text-blue-600">{layout.totalLabels}</span>
+            <span className="text-lg font-bold text-blue-600">
+              {layout.totalLabels}
+            </span>
           </div>
           <div className="flex justify-between items-center text-xs text-gray-500">
             <span>Tamanho:</span>
-            <span>{layout.labelWidth.toFixed(1)} × {layout.labelHeight.toFixed(1)} mm</span>
+            <span>
+              {layout.labelWidth.toFixed(1)} × {layout.labelHeight.toFixed(1)}{" "}
+              mm
+            </span>
           </div>
         </div>
-      )}
+      )} */}
 
       <button
         onClick={onGeneratePDF}
         disabled={!hasImage || isGenerating}
         className={`w-full py-3 rounded-sm font-medium transition-all ${
           !hasImage || isGenerating
-            ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-            : 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800'
+            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+            : "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800"
         }`}
       >
         {isGenerating ? (
           <span className="flex items-center justify-center gap-2">
             <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              <circle
+                className="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="4"
+                fill="none"
+              />
+              <path
+                className="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+              />
             </svg>
             Gerando...
           </span>
         ) : (
-          'Baixar PDF'
+          "Baixar PDF"
         )}
       </button>
     </div>

@@ -76,7 +76,7 @@ export default function Home() {
 
       <main className="max-w-[1800px] mx-auto px-4 py-8">
         <div className="flex flex-col xl:flex-row gap-6">
-          <div className="xl:w-[400px] space-y-6 flex-shrink-0">
+          <div className="xl:w-[400px] space-y-6 flex flex-col">
             <ImageUploader
               onImageSelect={handleImageSelect}
               currentImage={image}
@@ -99,7 +99,7 @@ export default function Home() {
             />
           </div>
 
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 sticky h-fit top-24">
             <A4Preview
               image={image}
               layout={layout}

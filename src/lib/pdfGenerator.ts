@@ -2,6 +2,12 @@ import { PDFDocument } from 'pdf-lib';
 import { ImageData, LayoutResult, LabelConfig } from '@/types';
 import { mmToPx, getImagePosition, getPageDimensions } from './layoutCalculator';
 
+const MM_TO_POINTS = 72 / 25.4;
+
+function mmToPoints(mm: number): number {
+  return mm * MM_TO_POINTS;
+}
+
 async function loadImage(file: File): Promise<{ bytes: ArrayBuffer; type: string }> {
   const bytes = await file.arrayBuffer();
   const type = file.type;
@@ -49,8 +55,8 @@ export async function generatePDF(
   const pdfDoc = await PDFDocument.create();
   
   const pageDimensions = getPageDimensions(config);
-  const pageWidth = mmToPx(pageDimensions.width);
-  const pageHeight = mmToPx(pageDimensions.height);
+  const pageWidth = mmToPoints(pageDimensions.width);
+  const pageHeight = mmToPoints(pageDimensions.height);
   
   const page = pdfDoc.addPage([pageWidth, pageHeight]);
   
@@ -84,22 +90,22 @@ export async function generatePDF(
   const imgDims = embeddedImage.scale(1);
   const effectiveAspectRatio = processedWidth / processedHeight;
   
-  const labelWidthPx = mmToPx(layout.labelWidth);
-  const labelHeightPx = mmToPx(layout.labelHeight);
+  const labelWidthPt = mmToPoints(layout.labelWidth);
+  const labelHeightPt = mmToPoints(layout.labelHeight);
   
-  let drawWidth = labelWidthPx;
-  let drawHeight = labelHeightPx;
+  let drawWidth = labelWidthPt;
+  let drawHeight = labelHeightPt;
   
   if (effectiveAspectRatio > layout.labelWidth / layout.labelHeight) {
-    drawHeight = labelWidthPx / effectiveAspectRatio;
+    drawHeight = labelWidthPt / effectiveAspectRatio;
   } else {
-    drawWidth = labelHeightPx * effectiveAspectRatio;
+    drawWidth = labelHeightPt * effectiveAspectRatio;
   }
   
   for (let i = 0; i < layout.totalLabels; i++) {
     const pos = getImagePosition(i, layout, config.margin);
-    const x = mmToPx(pos.x);
-    const y = pageHeight - mmToPx(pos.y) - drawHeight;
+    const x = mmToPoints(pos.x);
+    const y = pageHeight - mmToPoints(pos.y) - drawHeight;
     
     page.drawImage(embeddedImage, {
       x: x,
