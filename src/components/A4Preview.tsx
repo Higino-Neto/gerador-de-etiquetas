@@ -68,6 +68,20 @@ export default function A4Preview({ image, layout, config }: A4PreviewProps) {
   const pageWidth = pageDimensions.width * baseScale;
   const pageHeight = pageDimensions.height * baseScale;
 
+  const handleZoomIn = () => {
+    setFitToView(false);
+    setScale(prev => Math.min(prev + 0.25, 4));
+  };
+
+  const handleZoomOut = () => {
+    setFitToView(false);
+    setScale(prev => Math.max(prev - 0.25, 0.5));
+  };
+
+  const handleFitToView = () => {
+    setFitToView(true);
+  };
+
   if (!image) {
     return (
       <div className="bg-white rounded-sm p-8 flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-gray-200">
@@ -85,11 +99,41 @@ export default function A4Preview({ image, layout, config }: A4PreviewProps) {
     <div className="bg-white rounded-sm p-4 border border-1">
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-semibold text-gray-800">Preview</h2>
-        {layout && (
-          <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">
-            {layout.columns} × {layout.rows} = {layout.totalLabels} etiquetas
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          <div className="flex items-center bg-gray-100 rounded-sm">
+            <button
+              onClick={handleZoomOut}
+              className="p-1.5 hover:bg-gray-200 rounded-l-sm transition-colors"
+              title="Diminuir zoom"
+            >
+              <ZoomOut className="w-4 h-4 text-gray-600" />
+            </button>
+            <span className="px-2 text-xs text-gray-600 min-w-[40px] text-center">
+              {fitToView ? 'Ajustar' : `${Math.round(scale * 100)}%`}
+            </span>
+            <button
+              onClick={handleZoomIn}
+              className="p-1.5 hover:bg-gray-200 rounded-r-sm transition-colors"
+              title="Aumentar zoom"
+            >
+              <ZoomIn className="w-4 h-4 text-gray-600" />
+            </button>
+          </div>
+          <button
+            onClick={handleFitToView}
+            className={`p-1.5 rounded-sm transition-colors ${
+              fitToView ? 'bg-blue-100 text-blue-600' : 'hover:bg-gray-100 text-gray-600'
+            }`}
+            title="Ajustar à tela"
+          >
+            <Maximize2 className="w-4 h-4" />
+          </button>
+          {layout && (
+            <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded ml-2">
+              {layout.columns} × {layout.rows} = {layout.totalLabels} etiquetas
+            </span>
+          )}
+        </div>
       </div>
       
       <canvas ref={canvasRef} className="hidden" />
