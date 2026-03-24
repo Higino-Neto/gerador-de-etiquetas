@@ -42,7 +42,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <header className="bg-white border-b sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
@@ -61,7 +61,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-[1800px] mx-auto px-4 py-4">
+      <main className="max-w-[1800px] flex-1 w-full mx-auto px-4 py-4">
         <div className="flex flex-col xl:flex-row gap-6">
           <div className="xl:w-[400px] space-y-6 flex flex-col">
             <ImageUploader
@@ -108,7 +108,7 @@ export default function Home() {
                       {layout.rows}
                     </p>
                   </div>
-                  <div className="bg-blue-50 rounded-sm p-3">
+                  <div className="bg-gray-50 rounded-sm p-3">
                     <p className="text-xs text-gray-500 mb-1">Total</p>
                     <p className="text-lg font-bold text-gray-800">
                       {layout.totalLabels}
@@ -144,12 +144,12 @@ export default function Home() {
           </div>
         </div>
       </main>
-      {/* 
+      
       <footer className="border-t bg-white">
         <div className="max-w-7xl mx-auto px-4 py-6 text-center text-sm text-gray-500">
           Gerador de Etiquetas • Higino Neto
         </div>
-      </footer> */}
+      </footer>
     </div>
   );
 }
