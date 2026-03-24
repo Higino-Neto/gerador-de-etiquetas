@@ -100,29 +100,32 @@ export default function ImageEditor({
 
   useEffect(() => {
     const canvas = stretchPreviewRef.current;
-    const img = stretchImgRef.current;
-    if (!canvas || !img) return;
+    if (!canvas) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const img = new window.Image();
+    img.src = image.url;
+    img.onload = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
 
-    let sourceX = 0,
-      sourceY = 0,
-      sourceW = img.width,
-      sourceH = img.height;
-    if (image.crop.enabled && image.crop.width > 0 && image.crop.height > 0) {
-      sourceX = image.crop.x;
-      sourceY = image.crop.y;
-      sourceW = Math.min(image.crop.width, img.width - image.crop.x);
-      sourceH = Math.min(image.crop.height, img.height - image.crop.y);
-    }
+      let sourceX = 0,
+        sourceY = 0,
+        sourceW = img.width,
+        sourceH = img.height;
+      if (image.crop.enabled && image.crop.width > 0 && image.crop.height > 0) {
+        sourceX = image.crop.x;
+        sourceY = image.crop.y;
+        sourceW = Math.min(image.crop.width, img.width - image.crop.x);
+        sourceH = Math.min(image.crop.height, img.height - image.crop.y);
+      }
 
-    let drawW = sourceW * (image.stretch.enabled ? image.stretch.scaleX : 1);
-    let drawH = sourceH * (image.stretch.enabled ? image.stretch.scaleY : 1);
+      let drawW = sourceW * (image.stretch.enabled ? image.stretch.scaleX : 1);
+      let drawH = sourceH * (image.stretch.enabled ? image.stretch.scaleY : 1);
 
-    canvas.width = drawW;
-    canvas.height = drawH;
-    ctx.drawImage(img, sourceX, sourceY, sourceW, sourceH, 0, 0, drawW, drawH);
+      canvas.width = drawW;
+      canvas.height = drawH;
+      ctx.drawImage(img, sourceX, sourceY, sourceW, sourceH, 0, 0, drawW, drawH);
+    };
   }, [stretchConfig, image.stretch, image.crop, image.url]);
 
   // const drawCropOverlay = useCallback(() => {
