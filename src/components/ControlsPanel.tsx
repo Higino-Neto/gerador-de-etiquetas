@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { LabelConfig, AlignmentMode, PAGE_FORMATS } from "@/types";
+import { NumberInput } from "@/components/ui/number-input";
 
 interface ControlsPanelProps {
   config: LabelConfig;
@@ -208,19 +209,17 @@ export default function ControlsPanel({
                 <label className="block text-xs font-medium text-gray-600 mb-1">
                   Colunas
                 </label>
-                <input
-                  type="number"
-                  value={config.columns ?? ""}
-                  onChange={(e) =>
+                <NumberInput
+                  value={config.columns ?? 1}
+                  onChange={(val) =>
                     onConfigChange({
                       ...config,
-                      columns: e.target.value ? parseInt(e.target.value) : null,
+                      columns: val,
                     })
                   }
-                  placeholder="5"
-                  min="1"
-                  max="20"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  min={1}
+                  max={20}
+                  step={1}
                 />
               </div>
 
@@ -228,19 +227,17 @@ export default function ControlsPanel({
                 <label className="block text-xs font-medium text-gray-600 mb-1">
                   Linhas
                 </label>
-                <input
-                  type="number"
-                  value={config.rows ?? ""}
-                  onChange={(e) =>
+                <NumberInput
+                  value={config.rows ?? 1}
+                  onChange={(val) =>
                     onConfigChange({
                       ...config,
-                      rows: e.target.value ? parseInt(e.target.value) : null,
+                      rows: val,
                     })
                   }
-                  placeholder="8"
-                  min="1"
-                  max="20"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  min={1}
+                  max={20}
+                  step={1}
                 />
               </div>
             </div>
@@ -254,41 +251,19 @@ export default function ControlsPanel({
 
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
-              Margem da página (mm)
-            </label>
-            <input
-              type="number"
-              value={config.margin}
-              onChange={(e) =>
-                onConfigChange({
-                  ...config,
-                  margin: parseFloat(e.target.value) || 0,
-                })
-              }
-              min="0"
-              max="50"
-              step="0.5"
-              className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
               Espaçamento entre etiquetas (mm)
             </label>
-            <input
-              type="number"
+            <NumberInput
               value={config.gap}
-              onChange={(e) =>
+              onChange={(val) =>
                 onConfigChange({
                   ...config,
-                  gap: parseFloat(e.target.value) || 0,
+                  gap: val,
                 })
               }
-              min="0"
-              max="20"
-              step="0.5"
-              className="w-full px-3 py-2 border border-gray-200 rounded-sm text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              min={0}
+              max={20}
+              step={0.5}
             />
           </div>
 
@@ -374,6 +349,24 @@ export default function ControlsPanel({
                       {config.alignment === "between" &&
                         "Espaçamento igual entre etiquetas"}
                     </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-gray-600 mb-1">
+                      Margem da página (mm)
+                    </label>
+                    <NumberInput
+                      value={config.margin}
+                      onChange={(val) =>
+                        onConfigChange({
+                          ...config,
+                          margin: val,
+                        })
+                      }
+                      min={0}
+                      max={50}
+                      step={0.5}
+                    />
                   </div>
                 </div>
               </div>
