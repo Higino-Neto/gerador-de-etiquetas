@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   Settings,
   Ruler,
@@ -9,6 +9,8 @@ import {
   AlignCenterVertical,
   AlignHorizontalSpaceAround,
   FileText,
+  ChevronDown,
+  ChevronRight,
 } from "lucide-react";
 import { LabelConfig, AlignmentMode, PAGE_FORMATS } from "@/types";
 
@@ -55,13 +57,14 @@ export default function ControlsPanel({
   isGenerating,
   hasImage,
 }: ControlsPanelProps) {
+  const [advancedStretch, setAdvancedStretch] = useState(false);
   const isCustomFormat = config.pageFormat === "custom";
   const standardFormats = PAGE_FORMATS.filter((f) => f.id !== "custom");
 
   return (
     <div className="bg-white rounded-sm p-6 space-y-6 border border-1">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-xs font-medium text-gray-600 mb-2">
           Formato da Página
         </label>
         <div className="relative">
@@ -137,36 +140,6 @@ export default function ControlsPanel({
       </div>
 
       <div className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Modo
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              onClick={() => onConfigChange({ ...config, mode: "grid" })}
-              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
-                config.mode === "grid"
-                  ? "border-blue-500 bg-blue-50 text-blue-700"
-                  : "border-gray-200 text-gray-600 hover:border-gray-300"
-              }`}
-            >
-              <Grid3X3 className="w-4 h-4" />
-              <span className="text-xs">Grid</span>
-            </button>
-            <button
-              onClick={() => onConfigChange({ ...config, mode: "manual" })}
-              className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
-                config.mode === "manual"
-                  ? "border-blue-500 bg-blue-50 text-blue-700"
-                  : "border-gray-200 text-gray-600 hover:border-gray-300"
-              }`}
-            >
-              <Ruler className="w-4 h-4" />
-              <span className="text-xs">Manual</span>
-            </button>
-          </div>
-        </div>
-
         {config.mode === "manual" && (
           <div className="space-y-3">
             <p className="text-xs text-gray-500">
@@ -226,9 +199,9 @@ export default function ControlsPanel({
 
         {config.mode === "grid" && (
           <div className="space-y-3">
-            <p className="text-xs text-gray-500">
+            {/* <p className="text-xs text-gray-500">
               Defina o número de colunas e linhas.
-            </p>
+            </p> */}
 
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -275,9 +248,9 @@ export default function ControlsPanel({
         )}
 
         <div className="border-t pt-4 space-y-3">
-          <h3 className="text-sm font-medium text-gray-700">
+          {/* <h3 className="text-sm font-medium text-gray-700">
             Margens e Espaçamento
-          </h3>
+          </h3> */}
 
           <div>
             <label className="block text-xs font-medium text-gray-600 mb-1">
@@ -319,34 +292,92 @@ export default function ControlsPanel({
             />
           </div>
 
-          <div>
-            <label className="block text-xs font-medium text-gray-600 mb-2">
-              Alinhamento
-            </label>
-            <div className="grid grid-cols-3 gap-2">
-              {alignmentOptions.map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() =>
-                    onConfigChange({ ...config, alignment: option.value })
-                  }
-                  className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
-                    config.alignment === option.value
-                      ? "border-blue-500 bg-blue-50 text-blue-700"
-                      : "border-gray-200 text-gray-600 hover:border-gray-300"
-                  }`}
-                >
-                  {option.icon}
-                  <span className="text-xs">{option.label}</span>
-                </button>
-              ))}
-            </div>
-            <p className="text-xs text-gray-500 mt-1">
-              {config.alignment === "start" && "Alinha ao início das margens"}
-              {config.alignment === "center" && "Centraliza na página"}
-              {config.alignment === "between" &&
-                "Espaçamento igual entre etiquetas"}
-            </p>
+          <div className="border-t pt-3">
+            <button
+              className="flex items-center gap-2 text-xs text-slate-500 hover:text-slate-700 transition-colors"
+              onClick={() => setAdvancedStretch((prev) => !prev)}
+            >
+              {advancedStretch ? (
+                <ChevronDown className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronRight className="w-3.5 h-3.5" />
+              )}
+              <p className="text-slate-500">Ajuste avançado</p>
+            </button>
+
+            {advancedStretch && (
+              <div className="mt-3 space-y-3">
+                <div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Modo
+                    </label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        onClick={() =>
+                          onConfigChange({ ...config, mode: "grid" })
+                        }
+                        className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
+                          config.mode === "grid"
+                            ? "border-blue-500 bg-blue-50 text-blue-700"
+                            : "border-gray-200 text-gray-600 hover:border-gray-300"
+                        }`}
+                      >
+                        <Grid3X3 className="w-4 h-4" />
+                        <span className="text-xs">Grid</span>
+                      </button>
+                      <button
+                        onClick={() =>
+                          onConfigChange({ ...config, mode: "manual" })
+                        }
+                        className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
+                          config.mode === "manual"
+                            ? "border-blue-500 bg-blue-50 text-blue-700"
+                            : "border-gray-200 text-gray-600 hover:border-gray-300"
+                        }`}
+                      >
+                        <Ruler className="w-4 h-4" />
+                        <span className="text-xs">Manual</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Alinhamento
+                    </label>
+                    <div className="grid grid-cols-3 gap-2">
+                      {alignmentOptions.map((option) => (
+                        <button
+                          key={option.value}
+                          onClick={() =>
+                            onConfigChange({
+                              ...config,
+                              alignment: option.value,
+                            })
+                          }
+                          className={`flex flex-col items-center gap-1 px-3 py-2 rounded-sm border transition-all ${
+                            config.alignment === option.value
+                              ? "border-blue-500 bg-blue-50 text-blue-700"
+                              : "border-gray-200 text-gray-600 hover:border-gray-300"
+                          }`}
+                        >
+                          {option.icon}
+                          <span className="text-xs">{option.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-xs text-gray-500 mt-1">
+                      {config.alignment === "start" &&
+                        "Alinha ao início das margens"}
+                      {config.alignment === "center" && "Centraliza na página"}
+                      {config.alignment === "between" &&
+                        "Espaçamento igual entre etiquetas"}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>

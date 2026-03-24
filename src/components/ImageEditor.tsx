@@ -125,154 +125,154 @@ export default function ImageEditor({
     ctx.drawImage(img, sourceX, sourceY, sourceW, sourceH, 0, 0, drawW, drawH);
   }, [stretchConfig, image.stretch, image.crop, image.url]);
 
-  const drawCropOverlay = useCallback(() => {
-    const canvas = canvasRef.current;
-    const img = imgRef.current;
-    if (!canvas || !img) return;
+  // const drawCropOverlay = useCallback(() => {
+  //   const canvas = canvasRef.current;
+  //   const img = imgRef.current;
+  //   if (!canvas || !img) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  //   const ctx = canvas.getContext("2d");
+  //   if (!ctx) return;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  //   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  //   ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
+  //   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    const scaleX = canvas.width / image.width;
-    const scaleY = canvas.height / image.height;
+  //   const scaleX = canvas.width / image.width;
+  //   const scaleY = canvas.height / image.height;
 
-    ctx.clearRect(
-      cropArea.x * scaleX,
-      cropArea.y * scaleY,
-      cropArea.width * scaleX,
-      cropArea.height * scaleY,
-    );
+  //   ctx.clearRect(
+  //     cropArea.x * scaleX,
+  //     cropArea.y * scaleY,
+  //     cropArea.width * scaleX,
+  //     cropArea.height * scaleY,
+  //   );
 
-    ctx.strokeStyle = "#3B82F6";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(
-      cropArea.x * scaleX,
-      cropArea.y * scaleY,
-      cropArea.width * scaleX,
-      cropArea.height * scaleY,
-    );
+  //   ctx.strokeStyle = "#3B82F6";
+  //   ctx.lineWidth = 2;
+  //   ctx.strokeRect(
+  //     cropArea.x * scaleX,
+  //     cropArea.y * scaleY,
+  //     cropArea.width * scaleX,
+  //     cropArea.height * scaleY,
+  //   );
 
-    ctx.fillStyle = "#3B82F6";
-    ctx.fillRect(cropArea.x * scaleX - 1, cropArea.y * scaleY - 1, 12, 12);
-    ctx.fillRect(
-      (cropArea.x + cropArea.width) * scaleX - 11,
-      cropArea.y * scaleY - 1,
-      12,
-      12,
-    );
-    ctx.fillRect(
-      cropArea.x * scaleX - 1,
-      (cropArea.y + cropArea.height) * scaleY - 11,
-      12,
-      12,
-    );
-    ctx.fillRect(
-      (cropArea.x + cropArea.width) * scaleX - 11,
-      (cropArea.y + cropArea.height) * scaleY - 11,
-      12,
-      12,
-    );
-  }, [cropArea, image.width, image.height]);
+  //   ctx.fillStyle = "#3B82F6";
+  //   ctx.fillRect(cropArea.x * scaleX - 1, cropArea.y * scaleY - 1, 12, 12);
+  //   ctx.fillRect(
+  //     (cropArea.x + cropArea.width) * scaleX - 11,
+  //     cropArea.y * scaleY - 1,
+  //     12,
+  //     12,
+  //   );
+  //   ctx.fillRect(
+  //     cropArea.x * scaleX - 1,
+  //     (cropArea.y + cropArea.height) * scaleY - 11,
+  //     12,
+  //     12,
+  //   );
+  //   ctx.fillRect(
+  //     (cropArea.x + cropArea.width) * scaleX - 11,
+  //     (cropArea.y + cropArea.height) * scaleY - 11,
+  //     12,
+  //     12,
+  //   );
+  // }, [cropArea, image.width, image.height]);
 
-  const handleMouseDown = useCallback(
-    (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (!cropArea.enabled) return;
+  // const handleMouseDown = useCallback(
+  //   (e: React.MouseEvent<HTMLCanvasElement>) => {
+  //     if (!cropArea.enabled) return;
 
-      const canvas = canvasRef.current;
-      if (!canvas) return;
+  //     const canvas = canvasRef.current;
+  //     if (!canvas) return;
 
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
+  //     const rect = canvas.getBoundingClientRect();
+  //     const scaleX = canvas.width / rect.width;
+  //     const scaleY = canvas.height / rect.height;
 
-      const x = (e.clientX - rect.left) * scaleX;
-      const y = (e.clientY - rect.top) * scaleY;
+  //     const x = (e.clientX - rect.left) * scaleX;
+  //     const y = (e.clientY - rect.top) * scaleY;
 
-      setIsDrawing(true);
-      setCropArea((prev) => ({
-        ...prev,
-        x: x / (canvas.width / image.width),
-        y: y / (canvas.height / image.height),
-        width: 0,
-        height: 0,
-      }));
-    },
-    [cropArea.enabled, image.width, image.height],
-  );
+  //     setIsDrawing(true);
+  //     setCropArea((prev) => ({
+  //       ...prev,
+  //       x: x / (canvas.width / image.width),
+  //       y: y / (canvas.height / image.height),
+  //       width: 0,
+  //       height: 0,
+  //     }));
+  //   },
+  //   [cropArea.enabled, image.width, image.height],
+  // );
 
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLCanvasElement>) => {
-      if (!isDrawing || !cropArea.enabled) return;
+  // const handleMouseMove = useCallback(
+  //   (e: React.MouseEvent<HTMLCanvasElement>) => {
+  //     if (!isDrawing || !cropArea.enabled) return;
 
-      const canvas = canvasRef.current;
-      if (!canvas) return;
+  //     const canvas = canvasRef.current;
+  //     if (!canvas) return;
 
-      const rect = canvas.getBoundingClientRect();
-      const scaleX = canvas.width / rect.width;
-      const scaleY = canvas.height / rect.height;
+  //     const rect = canvas.getBoundingClientRect();
+  //     const scaleX = canvas.width / rect.width;
+  //     const scaleY = canvas.height / rect.height;
 
-      const x = (e.clientX - rect.left) * scaleX;
-      const y = (e.clientY - rect.top) * scaleY;
+  //     const x = (e.clientX - rect.left) * scaleX;
+  //     const y = (e.clientY - rect.top) * scaleY;
 
-      const startX = cropArea.x * (canvas.width / image.width);
-      const startY = cropArea.y * (canvas.height / image.height);
+  //     const startX = cropArea.x * (canvas.width / image.width);
+  //     const startY = cropArea.y * (canvas.height / image.height);
 
-      setCropArea((prev) => ({
-        ...prev,
-        width: Math.abs(x - startX) / (canvas.width / image.width),
-        height: Math.abs(y - startY) / (canvas.height / image.height),
-        x: Math.min(cropArea.x, x / (canvas.width / image.width)),
-        y: Math.min(cropArea.y, y / (canvas.height / image.height)),
-      }));
-    },
-    [
-      isDrawing,
-      cropArea.enabled,
-      cropArea.x,
-      cropArea.y,
-      image.width,
-      image.height,
-    ],
-  );
+  //     setCropArea((prev) => ({
+  //       ...prev,
+  //       width: Math.abs(x - startX) / (canvas.width / image.width),
+  //       height: Math.abs(y - startY) / (canvas.height / image.height),
+  //       x: Math.min(cropArea.x, x / (canvas.width / image.width)),
+  //       y: Math.min(cropArea.y, y / (canvas.height / image.height)),
+  //     }));
+  //   },
+  //   [
+  //     isDrawing,
+  //     cropArea.enabled,
+  //     cropArea.x,
+  //     cropArea.y,
+  //     image.width,
+  //     image.height,
+  //   ],
+  // );
 
-  const handleMouseUp = useCallback(() => {
-    setIsDrawing(false);
-  }, []);
+  // const handleMouseUp = useCallback(() => {
+  //   setIsDrawing(false);
+  // }, []);
 
-  useEffect(() => {
-    if (cropArea.enabled) {
-      drawCropOverlay();
-    }
-  }, [cropArea, drawCropOverlay]);
+  // useEffect(() => {
+  //   if (cropArea.enabled) {
+  //     drawCropOverlay();
+  //   }
+  // }, [cropArea, drawCropOverlay]);
 
-  const handleEnableCrop = () => {
-    setCropArea((prev) => ({
-      ...prev,
-      enabled: !prev.enabled,
-      x: 0,
-      y: 0,
-      width: prev.enabled ? image.width : 0,
-      height: prev.enabled ? image.height : 0,
-    }));
-  };
+  // const handleEnableCrop = () => {
+  //   setCropArea((prev) => ({
+  //     ...prev,
+  //     enabled: !prev.enabled,
+  //     x: 0,
+  //     y: 0,
+  //     width: prev.enabled ? image.width : 0,
+  //     height: prev.enabled ? image.height : 0,
+  //   }));
+  // };
 
-  const handleEnableStretch = () => {
-    const newEnabled = !stretchConfig.enabled;
-    const newConfig = {
-      ...stretchConfig,
-      enabled: newEnabled,
-    };
-    setStretchConfig(newConfig);
-    onImageUpdate({
-      ...image,
-      stretch: newConfig,
-    });
-  };
+  // const handleEnableStretch = () => {
+  //   const newEnabled = !stretchConfig.enabled;
+  //   const newConfig = {
+  //     ...stretchConfig,
+  //     enabled: newEnabled,
+  //   };
+  //   setStretchConfig(newConfig);
+  //   onImageUpdate({
+  //     ...image,
+  //     stretch: newConfig,
+  //   });
+  // };
 
   const handleStretchChange = (axis: "scaleX" | "scaleY", value: number) => {
     const newConfig = {
@@ -289,24 +289,24 @@ export default function ImageEditor({
   };
 
   const handleReset = () => {
-    const resetCrop = {
-      enabled: false,
-      x: 0,
-      y: 0,
-      width: image.width,
-      height: image.height,
-    };
+    // const resetCrop = {
+    //   enabled: false,
+    //   x: 0,
+    //   y: 0,
+    //   width: image.width,
+    //   height: image.height,
+    // };
     const resetStretch = {
       enabled: false,
       scaleX: 1,
       scaleY: 1,
     };
-    setCropArea(resetCrop);
+    // setCropArea(resetCrop);
     setStretchConfig(resetStretch);
     setAdvancedStretch(false);
     onImageUpdate({
       ...image,
-      crop: resetCrop,
+      // crop: resetCrop,
       stretch: resetStretch,
     });
   };
@@ -327,7 +327,7 @@ export default function ImageEditor({
         </button>
       </div>
 
-      <div className="flex gap-2 mb-4">
+      {/* <div className="flex gap-2 mb-4">
         <button
           onClick={() => setActiveTab("stretch")}
           className={`flex-1 py-2 px-3 text-sm rounded-sm transition-colors flex items-center justify-center gap-2 ${
@@ -350,9 +350,9 @@ export default function ImageEditor({
           <Crop className="w-4 h-4" />
           Cortar
         </button>
-      </div>
+      </div> */}
 
-      {activeTab === "crop" && (
+      {/* {activeTab === "crop" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-600">Ativar corte</span>
@@ -428,7 +428,7 @@ export default function ImageEditor({
             </div>
           )}
         </div>
-      )}
+      )} */}
 
       {activeTab === "stretch" && (
         <div className="space-y-4">
