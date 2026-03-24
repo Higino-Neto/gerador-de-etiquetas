@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useCallback, useMemo, useEffect } from "react";
+import { useState, useCallback, useMemo } from "react";
 import ImageUploader from "@/components/ImageUploader";
 import ImageEditor from "@/components/ImageEditor";
 import ControlsPanel from "@/components/ControlsPanel";
+import ActionButtons from "@/components/ActionButtons";
 import A4Preview from "@/components/A4Preview";
 import { ImageData, LabelConfig, LayoutResult, PAGE_FORMATS } from "@/types";
 import { calculateLayout, getPageDimensions } from "@/lib/layoutCalculator";
-import { generatePDF, downloadPDF } from "@/lib/pdfGenerator";
 import { Layers } from "lucide-react";
 
 const defaultConfig: LabelConfig = {
@@ -27,7 +27,6 @@ const defaultConfig: LabelConfig = {
 export default function Home() {
   const [image, setImage] = useState<ImageData | null>(null);
   const [config, setConfig] = useState<LabelConfig>(defaultConfig);
-  const [isGenerating, setIsGenerating] = useState(false);
 
   const layout = useMemo<LayoutResult | null>(() => {
     if (!image) return null;
@@ -41,54 +40,6 @@ export default function Home() {
   const handleConfigChange = useCallback((newConfig: LabelConfig) => {
     setConfig(newConfig);
   }, []);
-
-  const handleGeneratePDF = useCallback(async () => {
-    if (!image || !layout) return;
-
-    setIsGenerating(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      const pdfBytes = await generatePDF(image, layout, config);
-      const arrayBuffer = new Uint8Array(pdfBytes).buffer;
-
-      const blob = new Blob([arrayBuffer], {
-        type: "application/pdf",
-      });
-      const url = URL.createObjectURL(blob);
-
-      const win = window.open(url);
-
-      if (win) {
-        win.onload = () => {
-          win.focus();
-          win.print();
-        };
-      }
-    } catch (error) {
-      console.error("Erro ao gerar PDF:", error);
-    } finally {
-      setIsGenerating(false);
-    }
-  }, [image, layout, config]);
-
-  const handleDownloadPDF = useCallback(async () => {
-    if (!image || !layout) return;
-
-    setIsGenerating(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      const pdfBytes = await generatePDF(image, layout, config);
-      const timestamp = new Date().toISOString().slice(0, 10);
-      downloadPDF(
-        pdfBytes,
-        `etiquetas-${layout.totalLabels}x-${timestamp}.pdf`,
-      );
-    } catch (error) {
-      console.error("Erro ao gerar PDF:", error);
-    } finally {
-      setIsGenerating(false);
-    }
-  }, [image, layout, config]);
 
   return (
     <div className="min-h-screen">
@@ -122,13 +73,18 @@ export default function Home() {
               config={config}
               onConfigChange={handleConfigChange}
               layout={layout}
-              onGeneratePDF={handleGeneratePDF}
-              onDownloadPDF={handleDownloadPDF}
-              isGenerating={isGenerating}
               hasImage={!!image}
             />
 
             {image && <ImageEditor image={image} onImageUpdate={setImage} />}
+
+            {image && layout && (
+              <ActionButtons
+                image={image}
+                layout={layout}
+                config={config}
+              />
+            )}
           </div>
 
           <div className="flex-1 min-w-0 sticky h-fit top-24">
@@ -153,8 +109,8 @@ export default function Home() {
                     </p>
                   </div>
                   <div className="bg-blue-50 rounded-sm p-3">
-                    <p className="text-xs text-blue-500 mb-1">Total</p>
-                    <p className="text-lg font-bold text-blue-600">
+                    <p className="text-xs text-gray-500 mb-1">Total</p>
+                    <p className="text-lg font-bold text-gray-800">
                       {layout.totalLabels}
                     </p>
                   </div>

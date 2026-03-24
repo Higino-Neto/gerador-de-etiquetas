@@ -11,8 +11,6 @@ import {
   FileText,
   ChevronDown,
   ChevronRight,
-  Download,
-  Printer,
 } from "lucide-react";
 import { LabelConfig, AlignmentMode, PAGE_FORMATS } from "@/types";
 import { NumberInput } from "@/components/ui/number-input";
@@ -25,9 +23,6 @@ interface ControlsPanelProps {
     labelWidth: number;
     labelHeight: number;
   } | null;
-  onGeneratePDF: () => void;
-  onDownloadPDF: () => void;
-  isGenerating: boolean;
   hasImage: boolean;
 }
 
@@ -57,9 +52,6 @@ export default function ControlsPanel({
   config,
   onConfigChange,
   layout,
-  onGeneratePDF,
-  onDownloadPDF,
-  isGenerating,
   hasImage,
 }: ControlsPanelProps) {
   const [advancedStretch, setAdvancedStretch] = useState(false);
@@ -396,80 +388,6 @@ export default function ControlsPanel({
           </div>
         </div>
       )} */}
-      <div className="flex gap-4">
-        <button
-          onClick={onDownloadPDF}
-          disabled={!hasImage || isGenerating}
-          className={`px-4 py-3 rounded-sm font-medium transition-all flex items-center justify-center gap-2 ${
-            !hasImage || isGenerating
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-              : "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800"
-          }`}
-        >
-          {isGenerating ? (
-            <span className="flex items-center justify-center gap-2">
-              <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  fill="none"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                />
-              </svg>
-              Gerando...
-            </span>
-          ) : (
-            <div>
-              <Download className="w-4 h-4" />
-            </div>
-          )}
-        </button>
-
-        <button
-          onClick={onGeneratePDF}
-          disabled={!hasImage || isGenerating}
-          className={`flex-1 py-3 rounded-sm font-medium transition-all flex items-center justify-center gap-2 ${
-            !hasImage || isGenerating
-              ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-              : "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800"
-          }`}
-        >
-          {isGenerating ? (
-            <span className="flex items-center justify-center gap-2">
-              <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  fill="none"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                />
-              </svg>
-              Gerando...
-            </span>
-          ) : (
-            <>
-              <Printer className="w-4 h-4" />
-              Imprimir
-            </>
-          )}
-        </button>
-      </div>
     </div>
   );
 }
