@@ -3,7 +3,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ImageData, LayoutResult, LabelConfig, PAGE_FORMATS } from '@/types';
 import { getImagePosition, getPageDimensions } from '@/lib/layoutCalculator';
-import { ZoomIn, ZoomOut, Maximize2 } from 'lucide-react';
+import { ZoomIn, ZoomOut, Maximize2, Eye } from 'lucide-react';
+import {
+  Dialog,
+  DialogContent,
+} from "@/components/ui/dialog";
 
 interface A4PreviewProps {
   image: ImageData | null;
@@ -15,11 +19,28 @@ export default function A4Preview({ image, layout, config }: A4PreviewProps) {
   const [scale, setScale] = useState(1.5);
   const [fitToView, setFitToView] = useState(false);
   const [processedImageUrl, setProcessedImageUrl] = useState<string | null>(null);
+  const [showFullPreview, setShowFullPreview] = useState(false);
+  const [windowSize, setWindowSize] = useState({ width: 1200, height: 700 });
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
+  useEffect(() => {
+    const updateSize = () => {
+      setWindowSize({ width: window.innerWidth, height: window.innerHeight });
+    };
+    updateSize();
+    window.addEventListener('resize', updateSize);
+    return () => window.removeEventListener('resize', updateSize);
+  }, []);
+
   const pageDimensions = getPageDimensions(config);
   const pageFormat = PAGE_FORMATS.find(f => f.id === config.pageFormat) ?? { name: 'Personalizado', width: pageDimensions.width, height: pageDimensions.height };
+
+  const availableWidth = windowSize.width * 0.95;
+  const availableHeight = windowSize.height * 0.90;
+  const scaleX = availableWidth / pageDimensions.width;
+  const scaleY = availableHeight / pageDimensions.height;
+  const fullPreviewScale = Math.min(scaleX, scaleY, 3);
 
   useEffect(() => {
     if (!image) {
@@ -141,12 +162,13 @@ export default function A4Preview({ image, layout, config }: A4PreviewProps) {
       <div className="overflow-auto max-h-[600px] bg-gray-100 rounded-sm p-4">
         <div className="flex justify-center">
           <div
-            className="relative bg-white shadow-xl rounded"
+            className="relative bg-white shadow-xl rounded cursor-pointer hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 transition-all"
             style={{
               width: pageWidth,
               height: pageHeight,
               border: '2px solid #374151',
             }}
+            onClick={() => setShowFullPreview(true)}
           >
             {layout && (
               <>
@@ -180,7 +202,7 @@ export default function A4Preview({ image, layout, config }: A4PreviewProps) {
                     >
                       <img
                         src={processedImageUrl || image.url}
-                        alt=""
+                        alt={`Etiqueta ${i + 1}`}
                         className="w-full h-full object-cover"
                         style={{
                           width: labelW,
@@ -201,8 +223,77 @@ export default function A4Preview({ image, layout, config }: A4PreviewProps) {
           <span className="font-medium">{pageFormat.name} ({pageDimensions.width.toFixed(0)}mm × {pageDimensions.height.toFixed(0)}mm)</span>
           <span>•</span>
           <span>{layout.labelWidth.toFixed(1)} × {layout.labelHeight.toFixed(1)} mm por etiqueta</span>
+          <button
+            onClick={() => setShowFullPreview(true)}
+            className="flex items-center gap-1 text-blue-600 hover:text-blue-700"
+          >
+            <Eye className="w-4 h-4" />
+            Ver maior
+          </button>
         </div>
       )}
+
+      <Dialog open={showFullPreview} onOpenChange={(open) => !open && setShowFullPreview(false)}>
+        <DialogContent className="m-6 p-6 min-w-fit bg-white/95 flex flex-col">
+          <div className="flex items-center justify-center p-2">
+            {layout && (
+              <div
+                className="relative bg-white shadow-xl rounded"
+                style={{
+                  width: pageDimensions.width * fullPreviewScale,
+                  height: pageDimensions.height * fullPreviewScale,
+                  border: '2px solid #374151',
+                  flexShrink: 0,
+                }}
+              >
+                <div
+                  className="absolute bg-white"
+                  style={{
+                    left: config.margin * fullPreviewScale,
+                    top: config.margin * fullPreviewScale,
+                    right: config.margin * fullPreviewScale,
+                    bottom: config.margin * fullPreviewScale,
+                    border: '2px #9ca3af',
+                  }}
+                />
+                
+                {Array.from({ length: layout.totalLabels }).map((_, i) => {
+                  const pos = getImagePosition(i, layout, config.margin);
+                  const labelW = layout.labelWidth * fullPreviewScale;
+                  const labelH = layout.labelHeight * fullPreviewScale;
+                  
+                  return (
+                    <div
+                      key={i}
+                      className="absolute overflow-hidden rounded"
+                      style={{
+                        left: pos.x * fullPreviewScale,
+                        top: pos.y * fullPreviewScale,
+                        width: labelW,
+                        height: labelH,
+                        border: '1px solid #e5e7eb',
+                      }}
+                    >
+                      <img
+                        src={processedImageUrl || image.url}
+                        alt={`Etiqueta ${i + 1}`}
+                        className="w-full h-full object-cover"
+                        style={{
+                          width: labelW,
+                          height: labelH,
+                        }}
+                      />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+          <p className="text-center text-sm text-gray-500 mt-2">
+            Visualização da página completa • {layout?.totalLabels} etiquetas
+          </p>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

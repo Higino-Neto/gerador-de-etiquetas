@@ -1,7 +1,8 @@
 {
   "name": "gerador-de-etiquetas",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
+  "author": "Higino-Neto",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
