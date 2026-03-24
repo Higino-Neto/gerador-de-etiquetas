@@ -49,8 +49,6 @@ export default function Home() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 100));
       const pdfBytes = await generatePDF(image, layout, config);
-      const timestamp = new Date().toISOString().slice(0, 10);
-      // downloadPDF(pdfBytes, `etiquetas-${layout.totalLabels}x-${timestamp}.pdf`);
       const arrayBuffer = new Uint8Array(pdfBytes).buffer;
 
       const blob = new Blob([arrayBuffer], {
@@ -66,6 +64,25 @@ export default function Home() {
           win.print();
         };
       }
+    } catch (error) {
+      console.error("Erro ao gerar PDF:", error);
+    } finally {
+      setIsGenerating(false);
+    }
+  }, [image, layout, config]);
+
+  const handleDownloadPDF = useCallback(async () => {
+    if (!image || !layout) return;
+
+    setIsGenerating(true);
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      const pdfBytes = await generatePDF(image, layout, config);
+      const timestamp = new Date().toISOString().slice(0, 10);
+      downloadPDF(
+        pdfBytes,
+        `etiquetas-${layout.totalLabels}x-${timestamp}.pdf`,
+      );
     } catch (error) {
       console.error("Erro ao gerar PDF:", error);
     } finally {
@@ -101,16 +118,17 @@ export default function Home() {
               currentImage={image}
             />
 
-            {image && <ImageEditor image={image} onImageUpdate={setImage} />}
-
             <ControlsPanel
               config={config}
               onConfigChange={handleConfigChange}
               layout={layout}
               onGeneratePDF={handleGeneratePDF}
+              onDownloadPDF={handleDownloadPDF}
               isGenerating={isGenerating}
               hasImage={!!image}
             />
+
+            {image && <ImageEditor image={image} onImageUpdate={setImage} />}
           </div>
 
           <div className="flex-1 min-w-0 sticky h-fit top-24">
